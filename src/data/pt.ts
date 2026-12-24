@@ -8,6 +8,7 @@ export const pt: Textos = {
   imagem: '/compartilhar.png',
 
   rotulos: {
+    continueLendo: 'Continue lendo',
     pular: 'Pular para o conteúdo',
     menu: 'Principal',
     sobre: 'Sobre',
@@ -455,6 +456,8 @@ export const pt: Textos = {
     'Engenharia de Prompt',
     'Inglês avançado para negócios',
   ],
+
+  blogIntro: 'O que aprendo construindo meus projetos, explicado de um jeito simples.',
 
   contato: 'Quer conversar sobre um projeto, uma vaga ou uma pesquisa? Escreva para mim.',
 };

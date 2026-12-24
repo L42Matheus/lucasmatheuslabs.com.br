@@ -1,0 +1,41 @@
+---
+import '@fontsource-variable/schibsted-grotesk';
+import '../styles/site.css';
+
+interface Props {
+  idioma: string;
+  titulo: string;
+  descricao: string;
+  caminho: string;
+  outroIdioma: { caminho: string; idioma: string };
+  imagem: string;
+  tipo?: 'website' | 'article';
+}
+const { idioma, titulo, descricao, caminho, outroIdioma, imagem, tipo = 'website' } = Astro.props;
+const url = new URL(caminho, Astro.site);
+---
+
+<!doctype html>
+<html lang={idioma}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    <meta name="theme-color" content="#ffcf1a" />
+    <link rel="canonical" href={url} />
+    <link rel="alternate" hreflang={idioma} href={url} />
+    <link rel="alternate" hreflang={outroIdioma.idioma} href={new URL(outroIdioma.caminho, Astro.site)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content={tipo} />
+    <meta property="og:locale" content={idioma === 'en' ? 'en_US' : 'pt_BR'} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={new URL(imagem, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

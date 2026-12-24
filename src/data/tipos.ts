@@ -102,6 +102,7 @@ export interface Textos {
   outroIdioma: { texto: string; caminho: string; idioma: string };
   imagem: string;
   rotulos: {
+    continueLendo: string;
     pular: string;
     menu: string;
     sobre: string;
@@ -147,5 +148,6 @@ export interface Textos {
   experiencias: Experiencia[];
   formacao: Formacao[];
   cursos: string[];
+  blogIntro: string;
   contato: string;
 }

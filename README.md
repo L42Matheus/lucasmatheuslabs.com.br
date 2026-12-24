@@ -16,6 +16,10 @@ npm run build    # confere os tipos e gera o site em dist/
 
 O site tem duas versões: português em `/` e inglês em `/en/`. Os textos ficam em `src/data/pt.ts` e `src/data/en.ts`: frase de abertura, currículo, cursos, projetos e contato. Ao mudar um, mude o outro. A foto de perfil e as telas dos projetos ficam em `src/assets/`, e a imagem que aparece ao compartilhar o link é `public/compartilhar.png` (`share.png` na versão em inglês).
 
+## Escrever no blog
+
+Cada artigo é um arquivo `.md`: `src/pages/blog/` em português e `src/pages/en/blog/` em inglês. Copie um dos que já existem e mude o começo (título, resumo, data e o endereço da outra versão). A lista na página inicial se atualiza sozinha.
+
 ## Publicar
 
 `npm run build` gera arquivos estáticos em `dist/`, que servem em qualquer hospedagem. O domínio está definido em `astro.config.mjs`.

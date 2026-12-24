@@ -1,14 +1,14 @@
 ---
-import '@fontsource-variable/schibsted-grotesk';
-import '../styles/site.css';
 import { Image } from 'astro:assets';
 import Abertura from './Abertura.astro';
+import Base from './Base.astro';
 import Carteiro from './Carteiro.astro';
 import Caso from './Caso.astro';
 import Mural from './Mural.astro';
 import Passos from './Passos.astro';
 import Traducao from './Traducao.astro';
 import telaPequena from '../assets/quemjoga-celular.png';
+import { listarArtigos } from '../data/artigos';
 import { enderecos, type Textos } from '../data/tipos';
 
 interface Props {
@@ -18,6 +18,7 @@ const { textos } = Astro.props;
 const {
   casos,
   alemDoCodigo,
+  blogIntro,
   contato,
   cursos,
   especialidades,
@@ -37,194 +38,195 @@ const {
   traduzSaude,
 } = textos;
 
-const url = new URL(textos.caminho, Astro.site);
-const urlOutro = new URL(outroIdioma.caminho, Astro.site);
-const imagem = new URL(textos.imagem, Astro.site);
+const artigos = await listarArtigos(textos.idioma);
 ---
 
-<!doctype html>
-<html lang={textos.idioma}>
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{perfil.titulo}</title>
-    <meta name="description" content={perfil.resumo} />
-    <meta name="theme-color" content="#ffcf1a" />
-    <link rel="canonical" href={url} />
-    <link rel="alternate" hreflang={textos.idioma} href={url} />
-    <link rel="alternate" hreflang={outroIdioma.idioma} href={urlOutro} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content={textos.idioma === 'en' ? 'en_US' : 'pt_BR'} />
-    <meta property="og:title" content={perfil.titulo} />
-    <meta property="og:description" content={perfil.resumo} />
-    <meta property="og:url" content={url} />
-    <meta property="og:image" content={imagem} />
-    <meta name="twitter:card" content="summary_large_image" />
-  </head>
-  <body>
-    <a class="pular" href="#sobre">{r.pular}</a>
-    <Abertura textos={textos} />
+<Base
+  idioma={textos.idioma}
+  titulo={perfil.titulo}
+  descricao={perfil.resumo}
+  caminho={textos.caminho}
+  outroIdioma={outroIdioma}
+  imagem={textos.imagem}
+>
+  <a class="pular" href="#sobre">{r.pular}</a>
+  <Abertura textos={textos} />
 
-    <main>
-      <section id="sobre" class="sobre">
-        <h2>{r.sobreMim}</h2>
-        <div class="texto">
-          {
-            sobre.map((p) => (
-              <p>{p.split('**').map((x, i) => (i % 2 ? <strong>{x}</strong> : x))}</p>
-            ))
-          }
-        </div>
-        <div class="faco">
-          <h3>{r.oQueFaco}</h3>
-          <Passos passos={introducao} />
-        </div>
-        <div class="alem">
-          <h3>{r.alemDoCodigo}</h3>
-          <p>{alemDoCodigo.intro}</p>
-          <Mural itens={alemDoCodigo.itens} />
-        </div>
-      </section>
-
-      <section id="curriculo" class="curriculo">
-        <h2>{r.curriculo}</h2>
-        <h3 class="parte">{r.formacao}</h3>
-        <div class="formacao">
-          {
-            formacao.map((f) => (
-              <details>
-                <summary>
-                  <span class="quando">{f.periodo}</span>
-                  <span class="curso">
-                    <strong>{f.curso}</strong>
-                    {f.instituicao}
-                  </span>
-                </summary>
-                <Passos passos={f.passos} />
-              </details>
-            ))
-          }
-        </div>
-        <h3 class="parte">{r.experiencia}</h3>
-        <ol>
-          {
-            experiencias.map((e) => (
-              <li>
-                <p class="quando">{e.periodo}<span>{e.modelo}</span></p>
-                <div class="onde">
-                  <h4>{e.empresa}</h4>
-                  <p>{e.cargo}</p>
-                </div>
-                <Passos passos={e.passos} />
-              </li>
-            ))
-          }
-        </ol>
-        <h3 class="parte">{r.tecnologias}</h3>
-        <dl class="colunas tres">
-          {
-            especialidades.map((e) => (
-              <div>
-                <dt>{e.nome}</dt>
-                <dd>{e.descricao}</dd>
-              </div>
-            ))
-          }
-        </dl>
-      </section>
-
-      <section id="cursos" class="cursos">
-        <h2>{r.cursosTitulo}</h2>
-        <ul>{cursos.map((c) => <li>{c}</li>)}</ul>
-      </section>
-
-      <section id="projetos" class="projetos">
-        <div class="cabeca">
-          <h2>{r.projetosTitulo}</h2>
-          <p>{projetosIntro}</p>
-        </div>
-
-        <Caso caso={quemjoga} rotulos={r}>
-          <Image
-            class="celular"
-            src={telaPequena}
-            alt={r.telaCelular}
-            widths={[240, 480]}
-            sizes="200px"
-          />
-        </Caso>
-
-        <div class="casos">
-          {casos.map((c) => <Caso caso={c} rotulos={r} />)}
-        </div>
-
-        <h3 class="parte">{r.outros}</h3>
+  <main>
+    <section id="sobre" class="sobre">
+      <h2>{r.sobreMim}</h2>
+      <div class="texto">
         {
-          outros.map((p) => (
-            <article class="linha">
-              <h4>{p.nome}</h4>
-              <p>{p.descricao}</p>
-              <div>
-                <p class="tec">{p.tecnologias.join(', ')}</p>
-                <p class="links">
-                  {p.links.map((l) => (
-                    <a href={l.url} aria-label={`${l.texto}: ${p.nome}`}>
-                      {l.texto}
-                    </a>
-                  ))}
-                </p>
-              </div>
-            </article>
+          sobre.map((p) => (
+            <p>{p.split('**').map((x, i) => (i % 2 ? <strong>{x}</strong> : x))}</p>
           ))
         }
-      </section>
-
-      <section id="pesquisa" class="pesquisa">
-        <div class="cabeca">
-          <h2>{r.pesquisa}</h2>
-          <p>{pesquisaIntro}</p>
-        </div>
-        <div class="casos aceitos">
-          {
-            [traduzSaude, lgpdGuard].map((c) => (
-              <Caso caso={c} rotulos={r}>
-                <p class="selo" slot="selo">
-                  {c.selo}
-                </p>
-              </Caso>
-            ))
-          }
-        </div>
-        <details class="exemplo">
-          <summary>{r.verExemplo}</summary>
-          <Traducao textos={traduzSaude.exemplo} />
-        </details>
-        <h3 class="parte">{r.outrosEstudos}</h3>
-        <ul>
-          {
-            pesquisa.map((i) => (
-              <li>
-                <h4><a href={i.url}>{i.nome}</a></h4>
-                <Passos passos={i.passos} />
-              </li>
-            ))
-          }
-        </ul>
-      </section>
-    </main>
-
-    <footer id="contato" class="contato">
-      <div>
-        <h2>{r.contato}</h2>
-        <p>{contato}</p>
-        <p class="email"><a href={`mailto:${enderecos.email}`}>{enderecos.email}</a></p>
-        <p class="redes">
-          <a href={enderecos.linkedin}>LinkedIn</a>
-          <a href={enderecos.github}>GitHub</a>
-        </p>
       </div>
-      <Carteiro />
-    </footer>
-  </body>
-</html>
+      <div class="faco">
+        <h3>{r.oQueFaco}</h3>
+        <Passos passos={introducao} />
+      </div>
+      <div class="alem">
+        <h3>{r.alemDoCodigo}</h3>
+        <p>{alemDoCodigo.intro}</p>
+        <Mural itens={alemDoCodigo.itens} />
+      </div>
+    </section>
+
+    <section id="curriculo" class="curriculo">
+      <h2>{r.curriculo}</h2>
+      <h3 class="parte">{r.formacao}</h3>
+      <div class="formacao">
+        {
+          formacao.map((f) => (
+            <details>
+              <summary>
+                <span class="quando">{f.periodo}</span>
+                <span class="curso">
+                  <strong>{f.curso}</strong>
+                  {f.instituicao}
+                </span>
+              </summary>
+              <Passos passos={f.passos} />
+            </details>
+          ))
+        }
+      </div>
+      <h3 class="parte">{r.experiencia}</h3>
+      <ol>
+        {
+          experiencias.map((e) => (
+            <li>
+              <p class="quando">{e.periodo}<span>{e.modelo}</span></p>
+              <div class="onde">
+                <h4>{e.empresa}</h4>
+                <p>{e.cargo}</p>
+              </div>
+              <Passos passos={e.passos} />
+            </li>
+          ))
+        }
+      </ol>
+      <h3 class="parte">{r.tecnologias}</h3>
+      <dl class="colunas tres">
+        {
+          especialidades.map((e) => (
+            <div>
+              <dt>{e.nome}</dt>
+              <dd>{e.descricao}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <section id="cursos" class="cursos">
+      <h2>{r.cursosTitulo}</h2>
+      <ul>{cursos.map((c) => <li>{c}</li>)}</ul>
+    </section>
+
+    <section id="projetos" class="projetos">
+      <div class="cabeca">
+        <h2>{r.projetosTitulo}</h2>
+        <p>{projetosIntro}</p>
+      </div>
+
+      <Caso caso={quemjoga} rotulos={r}>
+        <Image
+          class="celular"
+          src={telaPequena}
+          alt={r.telaCelular}
+          widths={[240, 480]}
+          sizes="200px"
+        />
+      </Caso>
+
+      <div class="casos">
+        {casos.map((c) => <Caso caso={c} rotulos={r} />)}
+      </div>
+
+      <h3 class="parte">{r.outros}</h3>
+      {
+        outros.map((p) => (
+          <article class="linha">
+            <h4>{p.nome}</h4>
+            <p>{p.descricao}</p>
+            <div>
+              <p class="tec">{p.tecnologias.join(', ')}</p>
+              <p class="links">
+                {p.links.map((l) => (
+                  <a href={l.url} aria-label={`${l.texto}: ${p.nome}`}>
+                    {l.texto}
+                  </a>
+                ))}
+              </p>
+            </div>
+          </article>
+        ))
+      }
+    </section>
+
+    <section id="pesquisa" class="pesquisa">
+      <div class="cabeca">
+        <h2>{r.pesquisa}</h2>
+        <p>{pesquisaIntro}</p>
+      </div>
+      <div class="casos aceitos">
+        {
+          [traduzSaude, lgpdGuard].map((c) => (
+            <Caso caso={c} rotulos={r}>
+              <p class="selo" slot="selo">
+                {c.selo}
+              </p>
+            </Caso>
+          ))
+        }
+      </div>
+      <details class="exemplo">
+        <summary>{r.verExemplo}</summary>
+        <Traducao textos={traduzSaude.exemplo} />
+      </details>
+      <h3 class="parte">{r.outrosEstudos}</h3>
+      <ul>
+        {
+          pesquisa.map((i) => (
+            <li>
+              <h4><a href={i.url}>{i.nome}</a></h4>
+              <Passos passos={i.passos} />
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section id="blog" class="blog">
+      <div class="cabeca">
+        <h2>Blog</h2>
+        <p>{blogIntro}</p>
+      </div>
+      <ul>
+        {
+          artigos.map((x) => (
+            <li>
+              <h3><a href={x.caminho}>{x.titulo}</a></h3>
+              <p>{x.resumo}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </main>
+
+  <footer id="contato" class="contato">
+    <div>
+      <h2>{r.contato}</h2>
+      <p>{contato}</p>
+      <p class="email"><a href={`mailto:${enderecos.email}`}>{enderecos.email}</a></p>
+      <p class="redes">
+        <a href={enderecos.linkedin}>LinkedIn</a>
+        <a href={enderecos.github}>GitHub</a>
+      </p>
+    </div>
+    <Carteiro />
+  </footer>
+</Base>

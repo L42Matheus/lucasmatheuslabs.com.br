@@ -8,6 +8,7 @@ export const en: Textos = {
   imagem: '/share.png',
 
   rotulos: {
+    continueLendo: 'Keep reading',
     pular: 'Skip to content',
     menu: 'Main',
     sobre: 'About',
@@ -453,6 +454,8 @@ export const en: Textos = {
     'Prompt Engineering',
     'Advanced Business English',
   ],
+
+  blogIntro: 'What I learn from building my projects, explained simply.',
 
   contato: 'Want to talk about a project, a job or research? Write to me.',
 };

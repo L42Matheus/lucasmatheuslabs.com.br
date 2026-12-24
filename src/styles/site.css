@@ -913,6 +913,10 @@ details[open]::details-content {
 .redes a {
   padding: 10px 0;
 }
+.credito {
+  flex-basis: 100%;
+  font-size: 0.95rem;
+}
 
 /* Movimento */
 @media (prefers-reduced-motion: no-preference) {

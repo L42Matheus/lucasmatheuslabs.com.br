@@ -18,7 +18,7 @@ O site tem duas versões: português em `/` e inglês em `/en/`. Quem abre `/` c
 
 ## Trocar a música
 
-O botão no topo toca `public/noturno.mp3`, uma trilha original gerada por `scripts/trilha.py`. Para usar outra, substitua o arquivo por uma música sua ou com licença para uso público.
+O botão no topo toca `public/signs-to-nowhere.mp3`, de Shane Ivers (https://www.silvermansound.com), com licença CC BY 4.0. O arquivo teve o volume reduzido e o silêncio do final cortado. A licença exige o crédito que aparece no fim da página. Para usar outra, troque o arquivo e o endereço em `src/components/Musica.astro` e o crédito em `src/components/Portfolio.astro`.
 
 ## Escrever no blog
 

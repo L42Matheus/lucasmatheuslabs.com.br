@@ -108,6 +108,7 @@ export interface Textos {
     menu: string;
     tocarMusica: string;
     pausarMusica: string;
+    musica: string;
     sobre: string;
     curriculo: string;
     projetos: string;

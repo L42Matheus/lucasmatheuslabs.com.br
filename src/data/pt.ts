@@ -13,6 +13,7 @@ export const pt: Textos = {
     menu: 'Principal',
     tocarMusica: 'Tocar música',
     pausarMusica: 'Pausar música',
+    musica: 'Música',
     sobre: 'Sobre',
     curriculo: 'Currículo',
     projetos: 'Projetos',

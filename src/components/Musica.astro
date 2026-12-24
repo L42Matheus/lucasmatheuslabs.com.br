@@ -12,7 +12,7 @@ const { tocar, pausar } = Astro.props;
     <path class="pausa" d="M8 5v14M16 5v14"></path>
   </svg>
 </button>
-<audio class="trilha" src="/noturno.mp3" preload="none" loop></audio>
+<audio class="trilha" src="/signs-to-nowhere.mp3" preload="none" loop></audio>
 
 <script>
   // A música só é baixada e só toca depois do clique.
@@ -20,7 +20,7 @@ const { tocar, pausar } = Astro.props;
   const trilha = document.querySelector<HTMLAudioElement>('.trilha');
   if (botao && trilha) {
     botao.hidden = false;
-    trilha.volume = 0.6;
+    trilha.volume = 0.5;
     const mostrar = () => {
       const texto = trilha.paused ? botao.dataset.tocar! : botao.dataset.pausar!;
       botao.classList.toggle('tocando', !trilha.paused);

@@ -13,6 +13,7 @@ export const en: Textos = {
     menu: 'Main',
     tocarMusica: 'Play music',
     pausarMusica: 'Pause music',
+    musica: 'Music',
     sobre: 'About',
     curriculo: 'Résumé',
     projetos: 'Projects',

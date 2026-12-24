@@ -68,7 +68,7 @@ export const en: Textos = {
         foto: 'futebol',
         alt: 'Lucas wearing a medal and holding a trophy on an indoor court, next to a man in a cap.',
         nome: 'Soccer',
-        descricao: 'I play whenever I have time to spare.',
+        descricao: 'Pickup soccer is my break from code, and sometimes it even comes with a trophy. The mess of organizing those games led me to build QuemJoga.',
       },
       {
         foto: 'londres',

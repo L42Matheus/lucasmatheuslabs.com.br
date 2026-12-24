@@ -68,7 +68,7 @@ export const pt: Textos = {
         foto: 'futebol',
         alt: 'Lucas, com medalha no peito, segura um troféu na quadra ao lado de um homem de boné.',
         nome: 'Futebol',
-        descricao: 'Jogo bola sempre que sobra tempo.',
+        descricao: 'O racha é minha pausa do código, e às vezes rende até troféu. Foi da bagunça para organizar os jogos que nasceu o QuemJoga.',
       },
       {
         foto: 'londres',

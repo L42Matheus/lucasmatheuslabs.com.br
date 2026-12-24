@@ -22,4 +22,4 @@ Cada artigo é um arquivo `.md`: `src/pages/blog/` em português e `src/pages/en
 
 ## Publicar
 
-`npm run build` gera arquivos estáticos em `dist/`, que servem em qualquer hospedagem. O domínio está definido em `astro.config.mjs`.
+O `Dockerfile` gera o site e o serve com o Caddy (`Caddyfile`). O Railway usa os dois a cada merge na `main`. O endereço oficial está em `astro.config.mjs`; enquanto o domínio não estiver no ar, a variável `SITE_URL` do serviço diz qual endereço usar.

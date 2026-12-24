@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://lucasmatheuslabs.com.br/sitemap-index.xml

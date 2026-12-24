@@ -47,7 +47,7 @@ export const pt: Textos = {
 
   sobre: [
     'Sou engenheiro de software e trabalho com desenvolvimento desde 2021. Comecei na área de TI em 2019, no suporte da Unifacisa, em Campina Grande. Depois passei por Zup, Valtech, Midway e PicPay.',
-    '**Também faço pesquisa científica.** No mestrado em Tecnologia da Informação do IFPB, levo problemas reais para a pesquisa e transformo o resultado em software. Já tenho **duas pesquisas aceitas**, entre elas o Traduz Saúde, e outras em andamento. Também criei o LGPD Guard, que procura dados pessoais expostos em código, e tenho um estudo, ainda não submetido, sobre o acesso às unidades de saúde de Campina Grande.',
+    '**Também faço pesquisa científica.** No mestrado em Tecnologia da Informação do IFPB, levo problemas reais para a pesquisa e transformo o resultado em software. Tenho **pesquisas aceitas, entre elas o Traduz Saúde e o LGPD Guard**, e outras em andamento. Também estudo e acompanho as novidades do mercado, da inteligência artificial e da pesquisa científica.',
     'No tempo livre, transformo ideias em produtos para a comunidade em volta: barbearias, grupos de teatro e encontros da igreja.',
   ],
 
@@ -65,7 +65,7 @@ export const pt: Textos = {
   introducao: [
     { rotulo: 'O que estudo', texto: 'Engenharia de software com foco em inteligência artificial, sempre a partir de um problema que alguém tem de verdade.' },
     { rotulo: 'Como trabalho', texto: 'Construo sistemas completos, do serviço que roda por trás até a tela que a pessoa usa. Já trabalhei com contas digitais, meios de pagamento e um portal de seguradora.' },
-    { rotulo: 'Resultado', texto: 'Sete aplicativos próprios no ar, para saúde, esporte, teatro, barbearias e igreja. Também tenho duas pesquisas científicas aceitas e outras em andamento.' },
+    { rotulo: 'Resultado', texto: 'Aplicativos próprios no ar, para saúde, esporte, teatro, barbearias e igreja. Também tenho pesquisas científicas aceitas e outras em andamento.' },
   ],
 
   especialidades: [
@@ -230,13 +230,6 @@ export const pt: Textos = {
 
   outros: [
     {
-      nome: 'LGPD Guard',
-      descricao:
-        'Analisa pull requests em busca de dados pessoais expostos e violações da LGPD, comenta no código e bloqueia o merge nos casos graves.',
-      tecnologias: ['Python', 'RAG', 'GitHub Actions'],
-      links: [{ texto: 'Código', url: gh('lgpd-guard') }],
-    },
-    {
       nome: 'GeoAjuda PB',
       descricao:
         'Mapa colaborativo para localizar pessoas afetadas por enchentes na Paraíba, com um índice de confiabilidade para cada relato. É um protótipo.',
@@ -266,9 +259,20 @@ export const pt: Textos = {
     },
   ],
 
-  pesquisaIntro: 'Estudos e protótipos em engenharia de software e saúde pública.',
+  pesquisaIntro:
+    'Além do Traduz Saúde, estes são meus estudos em engenharia de software e inteligência artificial.',
 
   pesquisa: [
+    {
+      nome: 'LGPD Guard',
+      url: gh('lgpd-guard'),
+      selo: 'Aceito como pesquisa científica',
+      passos: [
+        { rotulo: 'O que estudo', texto: 'Como evitar que dados pessoais, como CPF e senha, vazem pelo código, contrariando a LGPD, a lei brasileira de proteção de dados.' },
+        { rotulo: 'O que fiz', texto: 'Uma ferramenta em Python que analisa cada pull request com regras fixas e IA, consultando os artigos da lei.' },
+        { rotulo: 'Resultado', texto: 'Ela comenta no código o que encontrou e bloqueia o merge nos casos graves. Funciona com qualquer repositório.' },
+      ],
+    },
     {
       nome: 'APIDrift-SDD',
       url: gh('APIDrift-SDD'),
@@ -294,15 +298,6 @@ export const pt: Textos = {
         { rotulo: 'O que estudo', texto: 'Como transformar dificuldades reais de uso em requisitos de software, com uma pessoa decidindo cada mudança.' },
         { rotulo: 'O que fiz', texto: 'Um protótipo que vai da evidência à proposta da IA, à aprovação humana e aos testes de acessibilidade.' },
         { rotulo: 'Resultado', texto: 'Na demonstração, barrou uma correção que apagava o formulário. A versão seguinte passou nos 7 critérios.' },
-      ],
-    },
-    {
-      nome: 'Acesso às UBS de Campina Grande',
-      url: gh('colab-ubs'),
-      passos: [
-        { rotulo: 'O que estudo', texto: 'Quantas pessoas vivem longe de uma unidade básica de saúde na minha cidade.' },
-        { rotulo: 'O que fiz', texto: 'Cruzei o Censo 2022 com o cadastro público de unidades em 791 setores e simulei onde abrir novas.' },
-        { rotulo: 'Resultado', texto: 'Estimei 9.868 moradores a mais de 2 km de uma unidade. Três novas baixariam o total para 7.359, uma redução de 25%. O estudo ainda não foi submetido.' },
       ],
     },
   ],
@@ -368,8 +363,8 @@ export const pt: Textos = {
       periodo: '2026 – 2027',
       passos: [
         { rotulo: 'O que estudo', texto: 'Engenharia de software com foco em inteligência artificial, no PPGTI: como usar a IA para construir sistemas melhores e resolver problemas reais.' },
-        { rotulo: 'O que fiz', texto: 'Cursei disciplinas como Ciência de Dados, Engenharia de Software, Geoprocessamento, Empreendedorismo e Iniciação Científica, e levei o que aprendi para protótipos e estudos com dados públicos.' },
-        { rotulo: 'Resultado', texto: 'Duas pesquisas científicas aceitas, entre elas o Traduz Saúde, e outras em andamento. Um estudo, ainda não submetido, estimou quantos moradores de Campina Grande vivem longe de uma unidade de saúde.' },
+        { rotulo: 'O que fiz', texto: 'Cursei disciplinas como Ciência de Dados, Engenharia de Software, Geoprocessamento, Empreendedorismo e Iniciação Científica, e levei o que aprendi para as minhas pesquisas e protótipos.' },
+        { rotulo: 'Resultado', texto: 'Pesquisas científicas aceitas, entre elas o Traduz Saúde e o LGPD Guard, e outras em andamento.' },
       ],
     },
     {

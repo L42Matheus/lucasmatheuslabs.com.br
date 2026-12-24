@@ -47,7 +47,7 @@ export const en: Textos = {
 
   sobre: [
     "I'm a software engineer and have worked in development since 2021. I started out in IT in 2019, doing support at Unifacisa in Campina Grande, Brazil. After that I worked at Zup, Valtech, Midway and PicPay.",
-    "**I also do scientific research.** In my master's in Information Technology at IFPB, a federal institute in Paraíba, Brazil, I take real problems into research and turn the results into software. I have **two accepted research projects**, including Traduz Saúde, and more in progress. I also built LGPD Guard, which looks for personal data exposed in code, and have a study, not yet submitted, on access to public clinics in Campina Grande.",
+    "**I also do scientific research.** In my master's in Information Technology at IFPB, a federal institute in Paraíba, Brazil, I take real problems into research and turn the results into software. I have **accepted research, including Traduz Saúde and LGPD Guard**, and more in progress. I also study and keep up with what's new in the market, in artificial intelligence and in scientific research.",
     'In my free time, I turn ideas into products for the community around me: barbershops, theater groups and church gatherings.',
   ],
 
@@ -65,7 +65,7 @@ export const en: Textos = {
   introducao: [
     { rotulo: 'What I study', texto: 'Software engineering with a focus on artificial intelligence, always starting from a problem someone really has.' },
     { rotulo: 'How I work', texto: "I build complete systems, from the service running behind the scenes to the screen people use. I've worked on digital accounts, payments and an insurance company's portal." },
-    { rotulo: 'Result', texto: 'Seven apps of my own online, for health, sports, theater, barbershops and church. I also have two accepted scientific research projects and more in progress.' },
+    { rotulo: 'Result', texto: 'My own apps online, for health, sports, theater, barbershops and church. I also have accepted scientific research and more in progress.' },
   ],
 
   especialidades: [
@@ -228,13 +228,6 @@ export const en: Textos = {
 
   outros: [
     {
-      nome: 'LGPD Guard',
-      descricao:
-        "Scans pull requests for exposed personal data and violations of the LGPD, Brazil's data protection law, comments on the code and blocks the merge in serious cases.",
-      tecnologias: ['Python', 'RAG', 'GitHub Actions'],
-      links: [{ texto: 'Code', url: gh('lgpd-guard') }],
-    },
-    {
       nome: 'GeoAjuda PB',
       descricao:
         'A collaborative map for locating people affected by floods in Paraíba, Brazil, with a reliability score for each report. It is a prototype.',
@@ -265,9 +258,19 @@ export const en: Textos = {
   ],
 
   pesquisaIntro:
-    'Studies and prototypes in software engineering and public health.',
+    'Besides Traduz Saúde, these are my studies in software engineering and artificial intelligence.',
 
   pesquisa: [
+    {
+      nome: 'LGPD Guard',
+      url: gh('lgpd-guard'),
+      selo: 'Accepted as scientific research',
+      passos: [
+        { rotulo: 'What I study', texto: "How to keep personal data, such as ID numbers and passwords, from leaking through code in violation of the LGPD, Brazil's data protection law." },
+        { rotulo: 'What I did', texto: 'A Python tool that checks every pull request with fixed rules and AI, consulting the articles of the law.' },
+        { rotulo: 'Result', texto: 'It comments on the code where it finds a problem and blocks the merge in serious cases. It works with any repository.' },
+      ],
+    },
     {
       nome: 'APIDrift-SDD',
       url: gh('APIDrift-SDD'),
@@ -293,15 +296,6 @@ export const en: Textos = {
         { rotulo: 'What I study', texto: 'How to turn real usability problems into software requirements, with a person deciding on every change.' },
         { rotulo: 'What I did', texto: 'A prototype that goes from evidence to an AI proposal, human approval and accessibility tests.' },
         { rotulo: 'Result', texto: 'In the demo, it blocked a fix that wiped the form. The next version passed all 7 criteria.' },
-      ],
-    },
-    {
-      nome: 'Access to public clinics in Campina Grande',
-      url: gh('colab-ubs'),
-      passos: [
-        { rotulo: 'What I study', texto: 'How many people in my city live far from a primary care clinic.' },
-        { rotulo: 'What I did', texto: 'I matched the 2022 census with the public clinic registry across 791 areas and simulated where to open new ones.' },
-        { rotulo: 'Result', texto: 'I estimated 9,868 residents living more than 2 km from a clinic. Three new ones would bring that to 7,359, a 25% drop. The study has not been submitted yet.' },
       ],
     },
   ],
@@ -367,8 +361,8 @@ export const en: Textos = {
       periodo: '2026 – 2027',
       passos: [
         { rotulo: 'What I study', texto: 'Software engineering with a focus on artificial intelligence, in the PPGTI program: how to use AI to build better systems and solve real problems.' },
-        { rotulo: 'What I did', texto: 'I took courses such as Data Science, Software Engineering, Geoprocessing, Entrepreneurship and Introduction to Scientific Research, and applied them in prototypes and studies with public data.' },
-        { rotulo: 'Result', texto: 'Two accepted scientific research projects, including Traduz Saúde, and more in progress. One study, not yet submitted, estimated how many residents of Campina Grande live far from a clinic.' },
+        { rotulo: 'What I did', texto: 'I took courses such as Data Science, Software Engineering, Geoprocessing, Entrepreneurship and Introduction to Scientific Research, and applied them in my research and prototypes.' },
+        { rotulo: 'Result', texto: 'Accepted scientific research, including Traduz Saúde and LGPD Guard, and more in progress.' },
       ],
     },
     {

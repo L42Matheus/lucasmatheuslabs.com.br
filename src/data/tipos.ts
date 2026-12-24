@@ -56,6 +56,8 @@ export interface Passo {
 export interface Pesquisa {
   nome: string;
   url: string;
+  /** Situação em destaque, como "aceito". */
+  selo?: string;
   passos: Passo[];
 }
 

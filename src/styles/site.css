@@ -262,6 +262,15 @@ dd {
   font-size: 1.15rem;
   font-weight: 700;
 }
+.aceito {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 4px 12px;
+  border-radius: 6px;
+  background: var(--amarelo);
+  color: var(--tinta);
+  font-weight: 700;
+}
 .caso {
   display: grid;
   grid-template-columns: 1.5fr 1fr;

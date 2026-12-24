@@ -203,6 +203,7 @@ const imagem = new URL(textos.imagem, Astro.site);
             pesquisa.map((i) => (
               <li>
                 <h3><a href={i.url}>{i.nome}</a></h3>
+                {i.selo && <p class="aceito">{i.selo}</p>}
                 <Passos passos={i.passos} />
               </li>
             ))

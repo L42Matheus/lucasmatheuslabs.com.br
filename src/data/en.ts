@@ -322,7 +322,7 @@ export const en: Textos = {
       instituicao: 'IFPB, Campina Grande, Brazil',
       periodo: '2026 – 2027',
       explicacao:
-        'The PPGTI program at the Federal Institute of Paraíba. My focus is software engineering: microservices, process automation and quality in distributed systems.',
+        'At PPGTI, the graduate program at IFPB, I study software engineering with a focus on artificial intelligence: how to use AI to build better systems and solve real problems. My courses have included Data Science, Software Engineering, Geoprocessing, Entrepreneurship and Introduction to Scientific Research. That foundation lets me go from a research question to data analysis and on to a product people can use.',
     },
     {
       curso: 'Postgraduate program in Teaching for Vocational and Technological Education',

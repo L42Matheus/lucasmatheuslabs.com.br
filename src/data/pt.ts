@@ -324,7 +324,7 @@ export const pt: Textos = {
       instituicao: 'IFPB, Campina Grande',
       periodo: '2026 – 2027',
       explicacao:
-        'Programa PPGTI do Instituto Federal da Paraíba. Meu foco é a engenharia de software: microsserviços, automação de processos e qualidade em sistemas distribuídos.',
+        'No PPGTI, o programa de pós-graduação do IFPB, estudo engenharia de software com foco em inteligência artificial: como usar a IA para construir sistemas melhores e resolver problemas reais. Cursei disciplinas como Ciência de Dados, Engenharia de Software, Geoprocessamento, Empreendedorismo e Iniciação Científica. Essa base me permite ir da pergunta de pesquisa à análise dos dados e chegar a um produto que as pessoas possam usar.',
     },
     {
       curso: 'Pós-graduação em Docência na Educação Profissional e Tecnológica',

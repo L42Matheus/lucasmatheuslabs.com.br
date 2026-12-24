@@ -14,7 +14,7 @@ npm run build    # confere os tipos e gera o site em dist/
 
 ## Atualizar o conteúdo
 
-O site tem duas versões: português em `/` e inglês em `/en/`. Os textos ficam em `src/data/pt.ts` e `src/data/en.ts`: frase de abertura, currículo, cursos, projetos e contato. Ao mudar um, mude o outro. A foto de perfil e as telas dos projetos ficam em `src/assets/`, e a imagem que aparece ao compartilhar o link é `public/compartilhar.png` (`share.png` na versão em inglês).
+O site tem duas versões: português em `/` e inglês em `/en/`. Quem abre `/` com o navegador em outro idioma vai para `/en/`, e a escolha feita no botão fica guardada. Os textos ficam em `src/data/pt.ts` e `src/data/en.ts`: frase de abertura, currículo, cursos, projetos e contato. Ao mudar um, mude o outro. A foto de perfil e as telas dos projetos ficam em `src/assets/`, e a imagem que aparece ao compartilhar o link é `public/compartilhar.png` (`share.png` na versão em inglês).
 
 ## Escrever no blog
 

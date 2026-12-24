@@ -26,6 +26,24 @@ const url = new URL(caminho, Astro.site);
     <link rel="canonical" href={url} />
     <link rel="alternate" hreflang={idioma} href={url} />
     <link rel="alternate" hreflang={outroIdioma.idioma} href={new URL(outroIdioma.caminho, Astro.site)} />
+    <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site)} />
+    <script is:inline>
+      // O endereço principal abre no idioma do navegador; quem troca pelo botão mantém a escolha.
+      (() => {
+        const chave = 'idioma';
+        const lido = () => { try { return localStorage.getItem(chave); } catch { return null; } };
+        const daqui = document.referrer.startsWith(location.origin + '/');
+        const robo = /bot|crawl|spider|preview/i.test(navigator.userAgent);
+        if (location.pathname === '/' && !daqui && !robo) {
+          const idioma = lido() || (/^pt\b/i.test(navigator.language) ? 'pt-BR' : 'en');
+          if (idioma === 'en') location.replace('/en/' + location.search + location.hash);
+        }
+        addEventListener('click', (e) => {
+          const link = e.target.closest('a.idioma[hreflang]');
+          if (link) try { localStorage.setItem(chave, link.hreflang); } catch {}
+        });
+      })();
+    </script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta property="og:type" content={tipo} />
     <meta property="og:locale" content={idioma === 'en' ? 'en_US' : 'pt_BR'} />

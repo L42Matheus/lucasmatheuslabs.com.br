@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import foto from '../assets/lucas-matheus.jpg';
 import Morcego from './Morcego.astro';
 import { enderecos, type Textos } from '../data/tipos';
 
@@ -29,6 +31,15 @@ const fim = perfil.frase.slice(corte);
 
   <h1>{perfil.nome}</h1>
   <p class="resumo">{perfil.resumo}</p>
+  <Image
+    class="foto"
+    src={foto}
+    alt={r.foto}
+    widths={[480, 720, 936]}
+    sizes="(max-width: 900px) 92vw, 40vw"
+    loading="eager"
+    fetchpriority="high"
+  />
 
   <div class="intro">
     <p class="frase">{inicio}<span>{fim}<Morcego /></span></p>

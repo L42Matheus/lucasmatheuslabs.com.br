@@ -58,6 +58,7 @@ export interface Textos {
     projetosTitulo: string;
     pesquisa: string;
     comunidade: string;
+    foto: string;
     telaComputador: string;
     telaCelular: string;
   };

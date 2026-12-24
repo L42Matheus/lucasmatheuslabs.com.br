@@ -24,6 +24,7 @@ export const en: Textos = {
     projetosTitulo: 'Featured projects',
     pesquisa: 'Research',
     comunidade: 'Community projects',
+    foto: 'Lucas Matheus smiling, in a suit and blue tie, with a laptop',
     telaComputador: 'QuemJoga home page on a computer',
     telaCelular: 'QuemJoga home page on a phone',
   },

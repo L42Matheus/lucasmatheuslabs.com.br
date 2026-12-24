@@ -24,6 +24,7 @@ export const pt: Textos = {
     projetosTitulo: 'Projetos em destaque',
     pesquisa: 'Pesquisa',
     comunidade: 'Projetos para a comunidade',
+    foto: 'Lucas Matheus sorrindo, de terno e gravata azul, com um notebook no colo',
     telaComputador: 'Página inicial do QuemJoga no computador',
     telaCelular: 'Página inicial do QuemJoga no celular',
   },

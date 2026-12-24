@@ -44,11 +44,11 @@ export const en: Textos = {
     // O morcego é desenhado logo depois da última palavra.
     frase: "I'm not Bruce Wayne, but I do like building good tools.",
     apresentacao:
-      "I'm doing a master's at IFPB and, in my free time, I build apps for problems I see up close: the weekly pickup game, the barbershop's bookings, the medical report nobody understands.",
+      "I'm a master's student in Information Technology at IFPB, with a postgraduate specialization in Teaching for Vocational and Technological Education. In my free time, I build apps for problems I see up close: the weekly pickup game, the barbershop's bookings, the medical report nobody understands.",
   },
 
   sobre: [
-    "I'm a software engineer and have worked in development since 2021. I started out in IT in 2019, doing support at Unifacisa in Campina Grande, Brazil. After that I worked at Zup, Valtech, Midway and PicPay.",
+    "I'm a software engineer, a **master's student at IFPB** and a **specialist in Teaching for Vocational and Technological Education**. I have worked in development since 2021. I started out in IT in 2019, doing support at Unifacisa in Campina Grande, Brazil. After that I worked at Zup, Valtech, Midway and PicPay.",
     "**I also do scientific research.** In my master's in Information Technology at IFPB, a federal institute in Paraíba, Brazil, I take real problems into research and turn the results into software. I have **accepted research, including Traduz Saúde and LGPD Guard**, and more in progress. I also study and keep up with what's new in the market, in artificial intelligence and in scientific research.",
     'In my free time, I turn ideas into products for the community around me: barbershops, theater groups and church gatherings.',
   ],
@@ -130,15 +130,15 @@ export const en: Textos = {
   traduzSaude: {
     imagem: 'traduz-saude',
     nome: 'Traduz Saúde',
-    selo: 'Accepted as scientific research',
+    selo: 'Paper published at SEMISH 2026',
     motivo:
       'Medical reports and prescriptions use terms many people do not understand, right when they are worried about their own health.',
     como: 'Python, FastAPI, React and Claude. The system reads PDFs, images or text and removes personal data.',
     resultado:
-      'Patients get a summary, a detailed explanation and a glossary in plain Portuguese. The project was accepted as scientific research. It does not replace a medical appointment.',
+      'Patients get a summary, a detailed explanation and a glossary in plain Portuguese. The paper was published at SEMISH 2026, a seminar of the Brazilian Computer Society. It does not replace a medical appointment.',
     links: [
       { texto: 'Open the app', url: enderecos.traduzSaude },
-      { texto: 'Code', url: gh('tradutor-de-laudos') },
+      { texto: 'Read the paper (in Portuguese)', url: 'https://doi.org/10.5753/semish.2026.23117' },
     ],
     exemplo: {
       aviso: 'Illustrative example with made-up data. The app works in Portuguese.',
@@ -174,11 +174,11 @@ export const en: Textos = {
     imagem: 'lgpd-guard-en',
     alt: 'Illustration of an LGPD Guard report: two high-severity problems in the code and the merge blocked.',
     nome: 'LGPD Guard',
-    selo: 'Accepted as scientific research',
+    selo: 'Paper published at SEMISH 2026',
     motivo: "Personal data, such as ID numbers and passwords, can leak through code and violate the LGPD, Brazil's data protection law.",
     como: 'Python, RAG and GitHub Actions. The tool checks every pull request with fixed rules and AI, consulting the articles of the law.',
     resultado: 'It comments on the code where it finds a problem and blocks the merge in serious cases. It works with any repository.',
-    links: [{ texto: 'Code', url: gh('lgpd-guard') }],
+    links: [{ texto: 'Read the paper (in Portuguese)', url: 'https://doi.org/10.5753/semish.2026.21832' }],
   },
 
   quemjoga: {

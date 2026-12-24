@@ -44,11 +44,11 @@ export const pt: Textos = {
     // O morcego é desenhado logo depois da última palavra.
     frase: 'Não sou Bruce Wayne, mas gosto de construir boas ferramentas.',
     apresentacao:
-      'Faço mestrado no IFPB e, no tempo livre, crio aplicativos para problemas que vejo de perto: o racha da semana, a agenda da barbearia, o laudo médico que ninguém entende.',
+      'Sou mestrando em Tecnologia da Informação no IFPB e especialista em Docência na Educação Profissional e Tecnológica. No tempo livre, crio aplicativos para problemas que vejo de perto: o racha da semana, a agenda da barbearia, o laudo médico que ninguém entende.',
   },
 
   sobre: [
-    'Sou engenheiro de software e trabalho com desenvolvimento desde 2021. Comecei na área de TI em 2019, no suporte da Unifacisa, em Campina Grande. Depois passei por Zup, Valtech, Midway e PicPay.',
+    'Sou engenheiro de software, **mestrando no IFPB** e **especialista em Docência na Educação Profissional e Tecnológica**. Trabalho com desenvolvimento desde 2021. Comecei na área de TI em 2019, no suporte da Unifacisa, em Campina Grande. Depois passei por Zup, Valtech, Midway e PicPay.',
     '**Também faço pesquisa científica.** No mestrado em Tecnologia da Informação do IFPB, levo problemas reais para a pesquisa e transformo o resultado em software. Tenho **pesquisas aceitas, entre elas o Traduz Saúde e o LGPD Guard**, e outras em andamento. Também estudo e acompanho as novidades do mercado, da inteligência artificial e da pesquisa científica.',
     'No tempo livre, transformo ideias em produtos para a comunidade em volta: barbearias, grupos de teatro e encontros da igreja.',
   ],
@@ -132,15 +132,15 @@ export const pt: Textos = {
   traduzSaude: {
     imagem: 'traduz-saude',
     nome: 'Traduz Saúde',
-    selo: 'Aceito como pesquisa científica',
+    selo: 'Artigo publicado no SEMISH 2026',
     motivo:
       'Laudos e receitas médicas usam termos que muita gente não entende, justo quando a pessoa está preocupada com a própria saúde.',
     como: 'Python, FastAPI, React e Claude. O sistema lê PDF, imagem ou texto e remove os dados pessoais.',
     resultado:
-      'O paciente recebe um resumo, uma explicação detalhada e um glossário. O projeto foi aceito como pesquisa científica. Não substitui a consulta médica.',
+      'O paciente recebe um resumo, uma explicação detalhada e um glossário. O artigo saiu no SEMISH 2026, seminário da Sociedade Brasileira de Computação. Não substitui a consulta médica.',
     links: [
       { texto: 'Abrir o app', url: enderecos.traduzSaude },
-      { texto: 'Código', url: gh('tradutor-de-laudos') },
+      { texto: 'Ler o artigo', url: 'https://doi.org/10.5753/semish.2026.23117' },
     ],
     exemplo: {
       aviso: 'Exemplo ilustrativo, com dados fictícios.',
@@ -176,11 +176,11 @@ export const pt: Textos = {
     imagem: 'lgpd-guard',
     alt: 'Ilustração de um relatório do LGPD Guard: duas falhas de severidade alta em um código e o merge bloqueado.',
     nome: 'LGPD Guard',
-    selo: 'Aceito como pesquisa científica',
+    selo: 'Artigo publicado no SEMISH 2026',
     motivo: 'Dados pessoais, como CPF e senha, podem vazar pelo código e contrariar a LGPD, a lei brasileira de proteção de dados.',
     como: 'Python, RAG e GitHub Actions. A ferramenta analisa cada pull request com regras fixas e IA, consultando os artigos da lei.',
     resultado: 'Ela comenta no código o que encontrou e bloqueia o merge nos casos graves. Funciona com qualquer repositório.',
-    links: [{ texto: 'Código', url: gh('lgpd-guard') }],
+    links: [{ texto: 'Ler o artigo', url: 'https://doi.org/10.5753/semish.2026.21832' }],
   },
 
   quemjoga: {

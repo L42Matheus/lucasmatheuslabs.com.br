@@ -39,6 +39,15 @@ const {
   traduzSaude,
 } = textos;
 
+// Ajuda os buscadores a ligar o site aos perfis.
+const pessoa = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: perfil.nome,
+  description: perfil.resumo,
+  url: Astro.site,
+  sameAs: [enderecos.linkedin, enderecos.github],
+};
 const artigos = await listarArtigos(textos.idioma);
 ---
 
@@ -51,10 +60,11 @@ const artigos = await listarArtigos(textos.idioma);
   imagem={textos.imagem}
 >
   <a class="pular" href="#sobre">{r.pular}</a>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(pessoa)} />
   <Topo textos={textos} outro={outroIdioma.caminho} />
-  <Abertura textos={textos} />
-
   <main>
+    <Abertura textos={textos} />
+
     <section id="sobre" class="sobre">
       <h2>{r.sobreMim}</h2>
       <div class="texto">

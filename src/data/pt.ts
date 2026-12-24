@@ -13,7 +13,6 @@ export const pt: Textos = {
     menu: 'Principal',
     sobre: 'Sobre',
     curriculo: 'Currículo',
-    cursos: 'Cursos',
     projetos: 'Projetos',
     contato: 'Contato',
     verProjetos: 'Ver projetos',
@@ -181,7 +180,7 @@ export const pt: Textos = {
     selo: 'Artigo publicado no SEMISH 2026',
     motivo: 'Dados pessoais, como CPF e senha, podem vazar pelo código e contrariar a LGPD, a lei brasileira de proteção de dados.',
     como: 'Python, RAG e GitHub Actions. A ferramenta analisa cada pull request com regras fixas e IA, consultando os artigos da lei.',
-    resultado: 'Ela comenta no código o que encontrou e bloqueia o merge nos casos graves. Funciona com qualquer repositório.',
+    resultado: 'Ela comenta no pull request o que encontrou e bloqueia o merge nos casos graves. Funciona com Java, Python, JavaScript e TypeScript.',
     links: [{ texto: 'Ler o artigo', url: 'https://doi.org/10.5753/semish.2026.21832' }],
   },
 

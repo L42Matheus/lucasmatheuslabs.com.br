@@ -13,7 +13,7 @@ const inicio = perfil.frase.slice(0, corte);
 const fim = perfil.frase.slice(corte);
 ---
 
-<header class="abertura" id="inicio">
+<div class="abertura" id="inicio">
   <h1>{perfil.nome.split(' ').map((n) => <><span>{n}</span>{' '}</>)}</h1>
   <p class="resumo">{perfil.resumo}</p>
 
@@ -28,4 +28,4 @@ const fim = perfil.frase.slice(corte);
       </p>
     </div>
   </div>
-</header>
+</div>

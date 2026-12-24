@@ -223,7 +223,19 @@ h1 span {
   background: #4a463f;
 }
 
+.abertura.perdida {
+  min-height: 100svh;
+  justify-content: center;
+}
+.perdida h1 {
+  margin-top: 0;
+}
+
 /* Seções */
+.curriculo,
+.pesquisa {
+  scroll-margin-top: -28px; /* o fundo colorido encosta no topo fixo */
+}
 section {
   padding: var(--vao) var(--lado);
 }
@@ -1070,6 +1082,10 @@ details[open]::details-content {
   }
   .abertura {
     min-height: min(100svh - 126px, 814px);
+  }
+  .curriculo,
+  .pesquisa {
+    scroll-margin-top: -62px;
   }
 }
 @media (max-width: 600px) {

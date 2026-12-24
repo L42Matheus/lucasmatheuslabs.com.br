@@ -13,7 +13,6 @@ export const en: Textos = {
     menu: 'Main',
     sobre: 'About',
     curriculo: 'Résumé',
-    cursos: 'Courses',
     projetos: 'Projects',
     contato: 'Contact',
     verProjetos: 'See projects',
@@ -179,7 +178,7 @@ export const en: Textos = {
     selo: 'Paper published at SEMISH 2026',
     motivo: "Personal data, such as ID numbers and passwords, can leak through code and violate the LGPD, Brazil's data protection law.",
     como: 'Python, RAG and GitHub Actions. The tool checks every pull request with fixed rules and AI, consulting the articles of the law.',
-    resultado: 'It comments on the code where it finds a problem and blocks the merge in serious cases. It works with any repository.',
+    resultado: 'It comments on the pull request with what it found and blocks the merge in serious cases. It works with Java, Python, JavaScript and TypeScript.',
     links: [{ texto: 'Read the paper (in Portuguese)', url: 'https://doi.org/10.5753/semish.2026.21832' }],
   },
 

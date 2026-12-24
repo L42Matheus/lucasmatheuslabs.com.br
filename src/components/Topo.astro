@@ -16,8 +16,8 @@ const inicio = artigo ? textos.caminho : '';
 const secoes = [
   ['sobre', r.sobre],
   ['curriculo', r.curriculo],
-  ['cursos', r.cursos],
   ['projetos', r.projetos],
+  ['pesquisa', r.pesquisa],
   ['blog', 'Blog'],
   ['contato', r.contato],
 ];
@@ -27,7 +27,7 @@ const idiomas = [
 ];
 ---
 
-<div class="topo">
+<header class="topo">
   <a class="autor" href={artigo ? inicio : '#inicio'}>
     <Image class="foto" src={foto} alt={r.foto} width={240} height={240} loading="eager" />
     <span>{perfil.nome}</span>
@@ -45,7 +45,7 @@ const idiomas = [
     {
       idiomas.map(({ sigla, nome, codigo }) =>
         codigo === outroIdioma.idioma ? (
-          <a class="idioma" href={outro} lang={codigo} hreflang={codigo} aria-label={nome} title={nome}>
+          <a class="idioma" href={outro} lang={codigo} hreflang={codigo} aria-label={`${sigla}: ${nome}`} title={nome}>
             {sigla}
           </a>
         ) : (
@@ -54,7 +54,7 @@ const idiomas = [
       )
     }
   </div>
-</div>
+</header>
 
 <script>
   // Marca no menu a seção que está na tela.

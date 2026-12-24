@@ -107,7 +107,6 @@ export interface Textos {
     menu: string;
     sobre: string;
     curriculo: string;
-    cursos: string;
     projetos: string;
     contato: string;
     verProjetos: string;

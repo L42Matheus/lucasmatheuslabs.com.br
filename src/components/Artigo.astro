@@ -27,13 +27,15 @@ const data = dia.toLocaleDateString(a.idioma, { dateStyle: 'long', timeZone: 'UT
   tipo="article"
 >
   <Topo textos={textos} outro={a.outro} artigo />
-  <header class="capa">
-    <h1>{a.titulo}</h1>
-    <p class="resumo">{a.resumo}</p>
-    <time datetime={dia.toISOString().slice(0, 10)}>{data}</time>
-  </header>
-  <main class="artigo">
-    <slot />
+  <main>
+    <div class="capa">
+      <h1>{a.titulo}</h1>
+      <p class="resumo">{a.resumo}</p>
+      <time datetime={dia.toISOString().slice(0, 10)}>{data}</time>
+    </div>
+    <div class="artigo">
+      <slot />
+    </div>
   </main>
   <footer class="continua">
     <h2>{r.continueLendo}</h2>

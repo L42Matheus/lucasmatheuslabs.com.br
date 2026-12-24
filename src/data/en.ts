@@ -396,7 +396,7 @@ export const en: Textos = {
   formacao: [
     {
       curso: "Master's in Information Technology (in progress)",
-      instituicao: 'IFPB, Campina Grande, Brazil',
+      instituicao: 'IFPB, João Pessoa, Brazil',
       periodo: '2026 – 2027',
       passos: [
         { rotulo: 'What I study', texto: 'Software engineering with a focus on artificial intelligence, in the PPGTI program: how to use AI to build better systems and solve real problems.' },
@@ -406,7 +406,7 @@ export const en: Textos = {
     },
     {
       curso: 'Postgraduate program in Teaching for Vocational and Technological Education',
-      instituicao: 'IFPB, Campina Grande, Brazil',
+      instituicao: 'IFPB, Cabedelo campus, Brazil',
       periodo: '2025 – 2026',
       passos: [
         { rotulo: 'What I studied', texto: 'Teaching methods and practice, in the DocentEPT program.' },

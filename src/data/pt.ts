@@ -398,7 +398,7 @@ export const pt: Textos = {
   formacao: [
     {
       curso: 'Mestrado em Tecnologia da Informação (em andamento)',
-      instituicao: 'IFPB, Campina Grande',
+      instituicao: 'IFPB, João Pessoa, PB',
       periodo: '2026 – 2027',
       passos: [
         { rotulo: 'O que estudo', texto: 'Engenharia de software com foco em inteligência artificial, no PPGTI: como usar a IA para construir sistemas melhores e resolver problemas reais.' },
@@ -408,7 +408,7 @@ export const pt: Textos = {
     },
     {
       curso: 'Pós-graduação em Docência na Educação Profissional e Tecnológica',
-      instituicao: 'IFPB, Campina Grande',
+      instituicao: 'IFPB, Campus Cabedelo, PB',
       periodo: '2025 – 2026',
       passos: [
         { rotulo: 'O que estudei', texto: 'Metodologias de ensino e práticas pedagógicas, na especialização DocentEPT.' },

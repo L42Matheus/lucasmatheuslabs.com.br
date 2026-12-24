@@ -65,7 +65,7 @@ export const pt: Textos = {
       },
       {
         foto: 'futebol',
-        alt: 'Lucas conduz a bola em um campo de grama.',
+        alt: 'Lucas, com medalha no peito, segura um troféu na quadra ao lado de um homem de boné.',
         nome: 'Futebol',
         descricao: 'Jogo bola sempre que sobra tempo.',
       },

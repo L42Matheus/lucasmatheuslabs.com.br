@@ -65,7 +65,7 @@ export const en: Textos = {
       },
       {
         foto: 'futebol',
-        alt: 'Lucas running with the ball on a grass field.',
+        alt: 'Lucas wearing a medal and holding a trophy on an indoor court, next to a man in a cap.',
         nome: 'Soccer',
         descricao: 'I play whenever I have time to spare.',
       },

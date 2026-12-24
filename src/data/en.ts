@@ -106,7 +106,7 @@ export const en: Textos = {
     {
       nome: 'Back end and microservices',
       descricao:
-        'Java, Spring Boot, REST APIs, asynchronous messaging and systems integration with Apache Camel.',
+        'Java, Kotlin, Spring Boot, REST APIs, asynchronous messaging and systems integration with Apache Camel.',
     },
     { nome: 'Cloud and delivery', descricao: 'AWS, Docker, GitHub Actions and Railway.' },
     {
@@ -121,7 +121,7 @@ export const en: Textos = {
       nome: 'Other experience',
       descricao: 'Adobe Experience Manager, Apache Sling and iOS with Swift.',
     },
-    { nome: 'Languages', descricao: 'Native Portuguese and B2 English.' },
+    { nome: 'Languages', descricao: 'Native Portuguese and B2 English, studying to reach the advanced level.' },
   ],
 
   projetosIntro:
@@ -341,7 +341,9 @@ export const en: Textos = {
       periodo: '2026',
       modelo: 'Remote',
       passos: [
-        { rotulo: 'What I did', texto: "Built and improved solutions at one of Brazil's largest digital banks." },
+        { rotulo: 'Challenge', texto: 'Give sellers more clarity and control, on the team behind the app for businesses.' },
+        { rotulo: 'What I did', texto: 'I worked with Kotlin and other technologies on the sales channels: Tap on Phone, payment links, POS and Smart POS. I also worked on the sales simulator for card machines.' },
+        { rotulo: 'Result', texto: 'Before charging a card, sellers can simulate the sale and see how much they will pay in fees and how much they will receive.' },
       ],
     },
     {
@@ -383,7 +385,9 @@ export const en: Textos = {
       periodo: '2019 – 2021',
       modelo: 'On-site',
       passos: [
-        { rotulo: 'What I did', texto: 'Helped users at the service desk, solved infrastructure problems and ran manual and automated tests.' },
+        { rotulo: 'Challenge', texto: 'Keep the systems and infrastructure people used every day up and running.' },
+        { rotulo: 'What I did', texto: 'I worked on the service desk and help desk, handled incidents and escalated to level 3, the development team, whatever needed a change in the system. I also ran manual and automated tests.' },
+        { rotulo: 'Result', texto: 'Problems solved at the desk or handed to the people who could fix them, and experience with incidents that I took into development.' },
       ],
     },
   ],

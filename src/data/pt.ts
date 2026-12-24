@@ -106,7 +106,7 @@ export const pt: Textos = {
     {
       nome: 'Back-end e microsserviços',
       descricao:
-        'Java, Spring Boot, APIs REST, mensageria assíncrona e integração de sistemas com Apache Camel.',
+        'Java, Kotlin, Spring Boot, APIs REST, mensageria assíncrona e integração de sistemas com Apache Camel.',
     },
     { nome: 'Nuvem e entrega', descricao: 'AWS, Docker, GitHub Actions e Railway.' },
     {
@@ -121,7 +121,7 @@ export const pt: Textos = {
       nome: 'Outras experiências',
       descricao: 'Adobe Experience Manager, Apache Sling e iOS com Swift.',
     },
-    { nome: 'Idiomas', descricao: 'Português nativo e inglês B2.' },
+    { nome: 'Idiomas', descricao: 'Português nativo e inglês B2, estudando para chegar ao avançado.' },
   ],
 
   // O destaque aparece com as imagens de src/assets/quemjoga-*.png.
@@ -343,7 +343,9 @@ export const pt: Textos = {
       periodo: '2026',
       modelo: 'Remoto',
       passos: [
-        { rotulo: 'O que fiz', texto: 'Desenvolvi e evoluí soluções em um dos maiores bancos digitais do Brasil.' },
+        { rotulo: 'Desafio', texto: 'Dar mais clareza e controle a quem vende, no time do aplicativo para empresas (PJ).' },
+        { rotulo: 'O que fiz', texto: 'Trabalhei com Kotlin e outras tecnologias nos canais de venda: Tap on Phone, link de pagamento, POS e Smart POS. Atuei também no simulador de vendas das maquininhas.' },
+        { rotulo: 'Resultado', texto: 'Antes de passar o cartão, o lojista pode simular a venda e ver quanto vai pagar de taxa e quanto vai receber.' },
       ],
     },
     {
@@ -385,7 +387,9 @@ export const pt: Textos = {
       periodo: '2019 – 2021',
       modelo: 'Presencial',
       passos: [
-        { rotulo: 'O que fiz', texto: 'Atendi usuários no service desk, resolvi problemas de infraestrutura e fiz testes manuais e automatizados.' },
+        { rotulo: 'Desafio', texto: 'Manter funcionando os sistemas e a infraestrutura que as pessoas usavam todos os dias.' },
+        { rotulo: 'O que fiz', texto: 'Atendi no service desk e no help desk, tratei incidentes e levei ao nível 3, o time de desenvolvimento, o que exigia mudança no sistema. Também fiz testes manuais e automatizados.' },
+        { rotulo: 'Resultado', texto: 'Problemas resolvidos no atendimento ou entregues a quem podia corrigi-los, e uma experiência com incidentes que levei para o desenvolvimento.' },
       ],
     },
   ],

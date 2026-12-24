@@ -175,7 +175,6 @@ export const pt: Textos = {
         'Loja no ar com pagamento por Pix, consulta do pedido por ticket e entregas divididas entre as equipes.',
       links: [
         { texto: 'Acessar', url: enderecos.cardapio },
-        { texto: 'Código', url: gh('cardapio-teatro-diversao-sa') },
       ],
     },
     {

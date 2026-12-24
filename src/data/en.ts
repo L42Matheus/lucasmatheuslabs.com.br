@@ -173,7 +173,6 @@ export const en: Textos = {
         'A live store with Pix payments, order lookup by ticket and deliveries split among teams.',
       links: [
         { texto: 'Visit site', url: enderecos.cardapio },
-        { texto: 'Code', url: gh('cardapio-teatro-diversao-sa') },
       ],
     },
     {

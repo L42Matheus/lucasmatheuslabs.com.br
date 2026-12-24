@@ -459,4 +459,5 @@ export const pt: Textos = {
   blogIntro: 'O que aprendo construindo meus projetos, explicado de um jeito simples.',
 
   contato: 'Quer conversar sobre um projeto, uma vaga ou uma pesquisa? Escreva para mim.',
+  mensagemWhatsapp: 'Olá, Lucas! Vim pelo seu portfólio.',
 };

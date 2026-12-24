@@ -21,6 +21,7 @@ const {
   alemDoCodigo,
   blogIntro,
   contato,
+  mensagemWhatsapp,
   cursos,
   especialidades,
   experiencias,
@@ -235,6 +236,7 @@ const artigos = await listarArtigos(textos.idioma);
       <p>{contato}</p>
       <p class="email"><a href={`mailto:${enderecos.email}`}>{enderecos.email}</a></p>
       <p class="redes">
+        <a href={`${enderecos.whatsapp}?text=${encodeURIComponent(mensagemWhatsapp)}`}>WhatsApp</a>
         <a href={enderecos.linkedin}>LinkedIn</a>
         <a href={enderecos.github}>GitHub</a>
       </p>

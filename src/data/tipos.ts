@@ -82,6 +82,7 @@ export const gh = (repo: string) => `https://github.com/L42Matheus/${repo}`;
 
 export const enderecos = {
   email: 'lmatheus.tome@gmail.com',
+  whatsapp: 'https://wa.me/5583981607920',
   linkedin: 'https://www.linkedin.com/in/lucas-matheus-984736293/',
   github: 'https://github.com/L42Matheus',
   quemjoga: 'https://www.quemjogasport.com.br/',
@@ -149,4 +150,5 @@ export interface Textos {
   cursos: string[];
   blogIntro: string;
   contato: string;
+  mensagemWhatsapp: string;
 }

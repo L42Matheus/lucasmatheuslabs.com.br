@@ -457,4 +457,5 @@ export const en: Textos = {
   blogIntro: 'What I learn from building my projects, explained simply.',
 
   contato: 'Want to talk about a project, a job or research? Write to me.',
+  mensagemWhatsapp: 'Hi, Lucas! I found you through your portfolio.',
 };

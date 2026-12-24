@@ -1,0 +1,147 @@
+---
+// Ao abrir o site, um bando de morcegos chega voando e forma o nome.
+// Sem JavaScript, com movimento reduzido ou num link para uma seção, o nome aparece direto.
+---
+
+<script is:inline>
+  if (!location.hash && matchMedia('(prefers-reduced-motion: no-preference)').matches)
+    document.getElementById('inicio').classList.add('revoada');
+</script>
+<canvas class="ceu" aria-hidden="true"></canvas>
+
+<script>
+  const palco = document.querySelector<HTMLElement>('.revoada');
+  if (palco) voar(palco, palco.querySelector<HTMLCanvasElement>('.ceu')!);
+
+  interface Morcego {
+    x: number;
+    y: number;
+    deX: number;
+    deY: number;
+    curvaX: number;
+    curvaY: number;
+    espera: number;
+    tempo: number;
+    fase: number;
+    tamanho: number;
+    /** Alguns vão embora voando depois que o nome aparece. */
+    parte: boolean;
+  }
+
+  async function voar(palco: HTMLElement, tela: HTMLCanvasElement) {
+    await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1000))]);
+    const area = palco.getBoundingClientRect();
+    const escala = Math.min(devicePixelRatio, 2);
+    const largura = palco.clientWidth;
+    const altura = palco.clientHeight;
+    tela.width = largura * escala;
+    tela.height = altura * escala;
+    const ctx = tela.getContext('2d')!;
+    const nome = palco.querySelector('h1')!;
+    const estilo = getComputedStyle(nome);
+    const letra = parseFloat(estilo.fontSize);
+
+    // Desenha o nome fora da tela para saber onde cada morcego pousa.
+    const molde = new OffscreenCanvas(largura, altura).getContext('2d', { willReadFrequently: true })!;
+    molde.font = `${estilo.fontWeight} ${letra}px ${estilo.fontFamily}`;
+    molde.letterSpacing = estilo.letterSpacing;
+    molde.textBaseline = 'alphabetic';
+    for (const palavra of nome.querySelectorAll<HTMLElement>('span')) {
+      const caixa = palavra.getBoundingClientRect();
+      const m = molde.measureText(palavra.textContent!);
+      const base =
+        (caixa.height - m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2 + m.fontBoundingBoxAscent;
+      molde.fillText(palavra.textContent!, caixa.left - area.left, caixa.top - area.top + base);
+    }
+    const tinta = molde.getImageData(0, 0, largura, altura).data;
+
+    const passoX = letra / 13;
+    const passoY = letra / 17;
+    const bando: Morcego[] = [];
+    let linha = 0;
+    for (let y = passoY / 2; y < altura; y += passoY, linha++) {
+      for (let x = (linha % 2) * (passoX / 2); x < largura; x += passoX) {
+        if (tinta[(Math.floor(y) * largura + Math.floor(x)) * 4 + 3] < 128) continue;
+        const lado = Math.random();
+        const deX = lado < 0.4 ? largura + 60 : lado < 0.7 ? -60 : Math.random() * largura;
+        const deY = lado < 0.7 ? Math.random() * altura : altura + 60;
+        bando.push({
+          x,
+          y,
+          deX,
+          deY,
+          curvaX: largura * (0.15 + Math.random() * 0.7),
+          curvaY: altura * (Math.random() * 1.1 - 0.05),
+          espera: Math.random() * 450 + (x / largura) * 450,
+          tempo: 1150 + Math.random() * 450,
+          fase: Math.random() * 6,
+          tamanho: passoX * (1.9 + Math.random() * 0.3),
+          parte: Math.random() < 0.06,
+        });
+      }
+    }
+
+    // Seis posições das asas, desenhadas uma vez só.
+    const [asas, corpo] = [...palco.querySelectorAll('.frase .morcego path')].map(
+      (p) => new Path2D(p.getAttribute('d')!),
+    );
+    const cor = estilo.color;
+    const quadros = Array.from({ length: 6 }, (_, i) => {
+      const q = new OffscreenCanvas(144, 84);
+      const c = q.getContext('2d')!;
+      c.fillStyle = cor;
+      c.scale(3, 3);
+      c.fill(corpo);
+      const abertura = 1 - i * 0.15;
+      c.translate(0, 14 * (1 - abertura));
+      c.scale(1, abertura);
+      c.fill(asas);
+      return q;
+    });
+
+    const pousar = 2350;
+    const fim = 3600;
+    let inicio = 0;
+    const desenhar = (agora: number) => {
+      inicio ||= agora;
+      const t = agora - inicio;
+      if (t > pousar) palco.classList.add('pousou');
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, tela.width, tela.height);
+      for (const m of bando) {
+        const p = Math.min(1, Math.max(0, (t - m.espera) / m.tempo));
+        if (p === 0) continue;
+        const s = 1 - (1 - p) ** 2.4;
+        const r = 1 - s;
+        let x = r * r * m.deX + 2 * r * s * m.curvaX + s * s * m.x;
+        let y = r * r * m.deY + 2 * r * s * m.curvaY + s * s * m.y;
+        x += Math.sin(t / 130 + m.fase) * 10 * r;
+        y += Math.cos(t / 110 + m.fase) * 10 * r;
+        let tamanho = m.tamanho * (1 + 2.2 * r);
+        let voando = p < 1;
+        ctx.globalAlpha = 1;
+        if (t > pousar + 150) {
+          const q = (t - pousar - 150) / (fim - pousar - 150);
+          if (m.parte) {
+            voando = true;
+            x += q * q * largura * (m.fase > 3 ? 0.7 : -0.7);
+            y -= q * altura * (0.5 + m.fase / 12);
+            tamanho *= 1 + 2.5 * Math.min(1, q * 2);
+          } else {
+            ctx.globalAlpha = Math.max(0, 1 - q * 4);
+            if (!ctx.globalAlpha) continue;
+          }
+        }
+        const quadro = voando ? Math.round(2.5 + 2.5 * Math.sin(t / 38 + m.fase)) : 0;
+        const giro = voando ? Math.sin(t / 170 + m.fase) * 0.35 * (m.parte && p === 1 ? 1 : r) : 0;
+        const c = Math.cos(giro) * escala;
+        const e = Math.sin(giro) * escala;
+        ctx.setTransform(c, e, -e, c, x * escala, y * escala);
+        ctx.drawImage(quadros[quadro], -tamanho / 2, -tamanho * 0.29, tamanho, tamanho * 0.583);
+      }
+      if (t < fim) requestAnimationFrame(desenhar);
+      else tela.remove();
+    };
+    requestAnimationFrame(desenhar);
+  }
+</script>

@@ -106,6 +106,7 @@ export interface Textos {
     telaCelular: string;
   };
   perfil: { nome: string; titulo: string; resumo: string; frase: string; apresentacao: string };
+  /** Trechos entre **asteriscos** aparecem em destaque. */
   sobre: string[];
   especialidades: { nome: string; descricao: string }[];
   projetosIntro: string;

@@ -211,6 +211,9 @@ section > h2 {
   font-size: 1.3rem;
   line-height: 1.45;
 }
+.texto strong {
+  background: linear-gradient(transparent 58%, var(--amarelo) 58%);
+}
 .faco dl {
   margin-top: 20px;
 }

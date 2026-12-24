@@ -46,7 +46,7 @@ export const en: Textos = {
   sobre: [
     "I'm a software engineer and have worked in development since 2021. I started out in IT in 2019, doing support at Unifacisa in Campina Grande, Brazil. After that I worked at Zup, Valtech, Midway and PicPay.",
     "My foundation is the back end: Java, Spring Boot, AWS, microservices and messaging. I've also built iOS apps with Swift and worked with Adobe Experience Manager.",
-    "I'm doing a master's in Information Technology at IFPB, a federal institute in Paraíba, Brazil, and some of my projects started there.",
+    "**I also do scientific research.** In my master's in Information Technology at IFPB, a federal institute in Paraíba, Brazil, I take real problems into research and turn the results into software. My work includes Traduz Saúde, **accepted as scientific research**, and a study on access to public clinics in Campina Grande.",
     'In my free time, I turn ideas into products for the community around me: barbershops, theater groups and church gatherings.',
   ],
 

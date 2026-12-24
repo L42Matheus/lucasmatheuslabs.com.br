@@ -63,7 +63,13 @@ const imagem = new URL(textos.imagem, Astro.site);
     <main>
       <section id="sobre" class="sobre">
         <h2>{r.sobreMim}</h2>
-        <div class="texto">{sobre.map((p) => <p>{p}</p>)}</div>
+        <div class="texto">
+          {
+            sobre.map((p) => (
+              <p>{p.split('**').map((x, i) => (i % 2 ? <strong>{x}</strong> : x))}</p>
+            ))
+          }
+        </div>
         <div class="faco">
           <h3>{r.oQueFaco}</h3>
           <dl>

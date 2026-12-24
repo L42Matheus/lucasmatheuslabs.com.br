@@ -46,7 +46,7 @@ export const pt: Textos = {
   sobre: [
     'Sou engenheiro de software e trabalho com desenvolvimento desde 2021. Comecei na área de TI em 2019, no suporte da Unifacisa, em Campina Grande. Depois passei por Zup, Valtech, Midway e PicPay.',
     'Minha base é o back-end: Java, Spring Boot, AWS, microsserviços e mensageria. Também já desenvolvi para iOS com Swift e para Adobe Experience Manager.',
-    'Faço mestrado em Tecnologia da Informação no IFPB, e parte dos meus projetos nasceu lá.',
+    '**Também faço pesquisa científica.** No mestrado em Tecnologia da Informação do IFPB, levo problemas reais para a pesquisa e transformo o resultado em software. Entre os trabalhos estão o Traduz Saúde, **aceito como pesquisa científica**, e um estudo sobre o acesso às unidades de saúde de Campina Grande.',
     'No tempo livre, transformo ideias em produtos para a comunidade em volta: barbearias, grupos de teatro e encontros da igreja.',
   ],
 

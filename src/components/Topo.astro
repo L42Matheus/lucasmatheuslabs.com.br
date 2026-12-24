@@ -1,0 +1,85 @@
+---
+import { Image } from 'astro:assets';
+import foto from '../assets/lucas-matheus.jpg';
+import type { Textos } from '../data/tipos';
+
+interface Props {
+  textos: Textos;
+  /** Endereço desta mesma página no outro idioma. */
+  outro: string;
+  /** Nos artigos, os links do menu voltam para a página inicial. */
+  artigo?: boolean;
+}
+const { textos, outro, artigo = false } = Astro.props;
+const { perfil, rotulos: r, outroIdioma } = textos;
+const inicio = artigo ? textos.caminho : '';
+const secoes = [
+  ['sobre', r.sobre],
+  ['curriculo', r.curriculo],
+  ['cursos', r.cursos],
+  ['projetos', r.projetos],
+  ['blog', 'Blog'],
+  ['contato', r.contato],
+];
+const idiomas = [
+  { sigla: 'PT', nome: 'Português', codigo: 'pt-BR' },
+  { sigla: 'EN', nome: 'English', codigo: 'en' },
+];
+---
+
+<div class="topo">
+  <a class="autor" href={artigo ? inicio : '#inicio'}>
+    <Image class="foto" src={foto} alt={r.foto} width={240} height={240} loading="eager" />
+    <span>{perfil.nome}</span>
+  </a>
+  <nav aria-label={r.menu}>
+    {
+      secoes.map(([id, texto]) => (
+        <a href={`${inicio}#${id}`} aria-current={artigo && id === 'blog' ? 'true' : undefined}>
+          {texto}
+        </a>
+      ))
+    }
+  </nav>
+  <div class="idiomas">
+    {
+      idiomas.map(({ sigla, nome, codigo }) =>
+        codigo === outroIdioma.idioma ? (
+          <a class="idioma" href={outro} lang={codigo} hreflang={codigo} aria-label={nome} title={nome}>
+            {sigla}
+          </a>
+        ) : (
+          <span aria-hidden="true">{sigla}</span>
+        ),
+      )
+    }
+  </div>
+</div>
+
+<script>
+  // Marca no menu a seção que está na tela.
+  const menu = document.querySelector('.topo nav')!;
+  const links = [...menu.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')];
+  const alvos = links.map((a) => document.getElementById(a.hash.slice(1)));
+  if (links.length) {
+    let marcado = false;
+    const marcar = () => {
+      marcado = false;
+      const fim = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+      const atual = fim
+        ? links.length - 1
+        : alvos.findLastIndex((s) => s && s.getBoundingClientRect().top < innerHeight * 0.4);
+      links.forEach((a, i) => {
+        if (i === atual) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+    };
+    const pedir = () => {
+      if (!marcado) requestAnimationFrame(marcar);
+      marcado = true;
+    };
+    addEventListener('scroll', pedir, { passive: true });
+    addEventListener('resize', pedir);
+    pedir();
+  }
+</script>

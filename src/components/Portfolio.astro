@@ -6,6 +6,7 @@ import Carteiro from './Carteiro.astro';
 import Caso from './Caso.astro';
 import Mural from './Mural.astro';
 import Passos from './Passos.astro';
+import Topo from './Topo.astro';
 import Traducao from './Traducao.astro';
 import telaPequena from '../assets/quemjoga-celular.png';
 import { listarArtigos } from '../data/artigos';
@@ -50,6 +51,7 @@ const artigos = await listarArtigos(textos.idioma);
   imagem={textos.imagem}
 >
   <a class="pular" href="#sobre">{r.pular}</a>
+  <Topo textos={textos} outro={outroIdioma.caminho} />
   <Abertura textos={textos} />
 
   <main>

@@ -1,13 +1,11 @@
 ---
-import { Image } from 'astro:assets';
-import foto from '../assets/lucas-matheus.jpg';
 import Morcego from './Morcego.astro';
 import { enderecos, type Textos } from '../data/tipos';
 
 interface Props {
   textos: Textos;
 }
-const { perfil, rotulos: r, outroIdioma } = Astro.props.textos;
+const { perfil, rotulos: r } = Astro.props.textos;
 
 // A última palavra e o morcego ficam juntos na mesma linha.
 const corte = perfil.frase.lastIndexOf(' ') + 1;
@@ -16,21 +14,6 @@ const fim = perfil.frase.slice(corte);
 ---
 
 <header class="abertura" id="inicio">
-  <div class="topo">
-    <Image class="foto" src={foto} alt={r.foto} width={240} height={240} loading="eager" />
-    <nav aria-label={r.menu}>
-      <a href="#sobre">{r.sobre}</a>
-      <a href="#curriculo">{r.curriculo}</a>
-      <a href="#cursos">{r.cursos}</a>
-      <a href="#projetos">{r.projetos}</a>
-      <a href="#blog">Blog</a>
-      <a href="#contato">{r.contato}</a>
-    </nav>
-    <a class="idioma" href={outroIdioma.caminho} lang={outroIdioma.idioma} hreflang={outroIdioma.idioma}>
-      {outroIdioma.texto}
-    </a>
-  </div>
-
   <h1>{perfil.nome.split(' ').map((n) => <><span>{n}</span>{' '}</>)}</h1>
   <p class="resumo">{perfil.resumo}</p>
 

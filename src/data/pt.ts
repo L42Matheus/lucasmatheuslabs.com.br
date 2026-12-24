@@ -365,9 +365,9 @@ export const pt: Textos = {
       periodo: '2022 – 2024',
       modelo: 'Remoto',
       passos: [
-        { rotulo: 'Desafio', texto: 'Melhorar a experiência de quem usa o Auto Service, da Prudential.' },
+        { rotulo: 'Desafio', texto: 'Melhorar a experiência dos usuários em projetos de dois clientes: a Prudential, com o Auto Service, e a Infinity.' },
         { rotulo: 'O que fiz', texto: 'APIs REST e integração entre back-end e front-end com Java, Adobe Experience Manager e Apache Sling, em contato com clientes internacionais.' },
-        { rotulo: 'Resultado', texto: 'APIs integradas ao portal e uma experiência mais eficiente para o usuário.' },
+        { rotulo: 'Resultado', texto: 'APIs integradas e uma experiência mais eficiente para os usuários, tanto na Prudential como na Infinity.' },
       ],
     },
     {

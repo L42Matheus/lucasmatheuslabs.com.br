@@ -1,0 +1,37 @@
+---
+interface Props {
+  tocar: string;
+  pausar: string;
+}
+const { tocar, pausar } = Astro.props;
+---
+
+<button class="musica" type="button" aria-label={tocar} title={tocar} data-tocar={tocar} data-pausar={pausar} hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path class="nota" d="M9 17.500V5l10-2v12.500M9 17.5a2.75 2.25 0 1 1-5.5 0 2.75 2.25 0 0 1 5.5 0zM19 15.5a2.75 2.25 0 1 1-5.5 0 2.75 2.25 0 0 1 5.5 0z"></path>
+    <path class="pausa" d="M8 5v14M16 5v14"></path>
+  </svg>
+</button>
+<audio class="trilha" src="/noturno.mp3" preload="none" loop></audio>
+
+<script>
+  // A música só é baixada e só toca depois do clique.
+  const botao = document.querySelector<HTMLButtonElement>('.musica');
+  const trilha = document.querySelector<HTMLAudioElement>('.trilha');
+  if (botao && trilha) {
+    botao.hidden = false;
+    trilha.volume = 0.6;
+    const mostrar = () => {
+      const texto = trilha.paused ? botao.dataset.tocar! : botao.dataset.pausar!;
+      botao.classList.toggle('tocando', !trilha.paused);
+      botao.setAttribute('aria-label', texto);
+      botao.title = texto;
+    };
+    trilha.addEventListener('play', mostrar);
+    trilha.addEventListener('pause', mostrar);
+    botao.addEventListener('click', () => {
+      if (trilha.paused) trilha.play().catch(mostrar);
+      else trilha.pause();
+    });
+  }
+</script>

@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import foto from '../assets/lucas-matheus.jpg';
+import Musica from './Musica.astro';
 import type { Textos } from '../data/tipos';
 
 interface Props {
@@ -41,6 +42,7 @@ const idiomas = [
       ))
     }
   </nav>
+  {!artigo && <Musica tocar={r.tocarMusica} pausar={r.pausarMusica} />}
   <div class="idiomas">
     {
       idiomas.map(({ sigla, nome, codigo }) =>

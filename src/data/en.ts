@@ -11,6 +11,8 @@ export const en: Textos = {
     continueLendo: 'Keep reading',
     pular: 'Skip to content',
     menu: 'Main',
+    tocarMusica: 'Play music',
+    pausarMusica: 'Pause music',
     sobre: 'About',
     curriculo: 'Résumé',
     projetos: 'Projects',

@@ -137,6 +137,45 @@ nav a[aria-current] {
   background: var(--amarelo);
   color: var(--tinta);
 }
+.musica {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  border: 2px solid var(--amarelo);
+  border-radius: 50%;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+}
+.musica[hidden] {
+  display: none;
+}
+.musica:hover {
+  background: rgb(255 255 255 / 0.14);
+}
+.musica.tocando {
+  background: var(--amarelo);
+  color: var(--tinta);
+}
+.musica svg {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.musica .nota {
+  stroke-width: 2;
+}
+.musica .pausa,
+.tocando .nota {
+  display: none;
+}
+.tocando .pausa {
+  display: block;
+}
 .idiomas {
   display: flex;
   padding: 3px;
@@ -1105,7 +1144,7 @@ details[open]::details-content {
     margin-left: 0.7em;
   }
 }
-@media (max-width: 880px) {
+@media (max-width: 960px) {
   .topo {
     top: -76px; /* a foto rola com a página e só o menu fica preso */
     flex-wrap: wrap;
@@ -1154,13 +1193,32 @@ details[open]::details-content {
     padding-inline: 0;
   }
 }
-@media (max-width: 350px) {
+@media (max-width: 420px) {
   .autor {
     gap: 8px;
     font-size: 1rem;
   }
   .foto {
-    width: 48px;
+    width: 52px;
+  }
+  .idiomas > * {
+    padding-inline: 9px;
+  }
+}
+@media (max-width: 350px) {
+  .autor {
+    font-size: 0.9rem;
+  }
+  .foto {
+    width: 36px;
+  }
+  .musica {
+    width: 36px;
+    height: 36px;
+    padding: 6px;
+  }
+  .idiomas > * {
+    padding-inline: 7px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

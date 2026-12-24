@@ -15,6 +15,7 @@ interface Props {
 const { textos } = Astro.props;
 const {
   casos,
+  alemDoCodigo,
   contato,
   cursos,
   especialidades,
@@ -79,6 +80,20 @@ const imagem = new URL(textos.imagem, Astro.site);
                 <div>
                   <dt>{e.nome}</dt>
                   <dd>{e.descricao}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+        <div class="alem">
+          <h3>{r.alemDoCodigo}</h3>
+          <p>{alemDoCodigo.intro}</p>
+          <dl>
+            {
+              alemDoCodigo.itens.map((i) => (
+                <div>
+                  <dt>{i.nome}</dt>
+                  <dd>{i.descricao}</dd>
                 </div>
               ))
             }

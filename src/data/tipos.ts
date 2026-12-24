@@ -97,6 +97,7 @@ export interface Textos {
     contato: string;
     verProjetos: string;
     sobreMim: string;
+    alemDoCodigo: string;
     oQueFaco: string;
     experiencia: string;
     formacao: string;
@@ -115,6 +116,7 @@ export interface Textos {
   perfil: { nome: string; titulo: string; resumo: string; frase: string; apresentacao: string };
   /** Trechos entre **asteriscos** aparecem em destaque. */
   sobre: string[];
+  alemDoCodigo: { intro: string; itens: { nome: string; descricao: string }[] };
   especialidades: { nome: string; descricao: string }[];
   projetosIntro: string;
   traduzSaude: Caso & { selo: string; exemplo: Traducao };

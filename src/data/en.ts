@@ -18,6 +18,7 @@ export const en: Textos = {
     verProjetos: 'See projects',
     sobreMim: 'About me',
     oQueFaco: 'What I do',
+    alemDoCodigo: 'Beyond code',
     experiencia: 'Experience',
     formacao: 'Education',
     cursosTitulo: 'Courses and certifications',
@@ -46,9 +47,20 @@ export const en: Textos = {
   sobre: [
     "I'm a software engineer and have worked in development since 2021. I started out in IT in 2019, doing support at Unifacisa in Campina Grande, Brazil. After that I worked at Zup, Valtech, Midway and PicPay.",
     "My foundation is the back end: Java, Spring Boot, AWS, microservices and messaging. I've also built iOS apps with Swift and worked with Adobe Experience Manager.",
-    "**I also do scientific research.** In my master's in Information Technology at IFPB, a federal institute in Paraíba, Brazil, I take real problems into research and turn the results into software. My work includes Traduz Saúde, **accepted as scientific research**, and a study on access to public clinics in Campina Grande.",
+    "**I also do scientific research.** In my master's in Information Technology at IFPB, a federal institute in Paraíba, Brazil, I take real problems into research and turn the results into software. Traduz Saúde was **accepted as scientific research**. I also built LGPD Guard, which looks for personal data exposed in code, and have a study, not yet submitted, on access to public clinics in Campina Grande.",
     'In my free time, I turn ideas into products for the community around me: barbershops, theater groups and church gatherings.',
   ],
+
+  alemDoCodigo: {
+    intro:
+      "I'm not only a software engineer. I'm also a student, a songwriter and a casual soccer player.",
+    itens: [
+      { nome: 'Music', descricao: 'I write songs in my spare time and play the guitar, the keyboard and the cavaquinho, a small Brazilian guitar.' },
+      { nome: 'Soccer', descricao: 'I play whenever I have time to spare.' },
+      { nome: 'English', descricao: 'I really enjoy studying the language, and I have done an exchange program abroad.' },
+      { nome: 'At home', descricao: "I'm married and enjoy medieval films." },
+    ],
+  },
 
   especialidades: [
     {
@@ -280,7 +292,7 @@ export const en: Textos = {
       passos: [
         { rotulo: 'What I study', texto: 'How many people in my city live far from a primary care clinic.' },
         { rotulo: 'What I did', texto: 'I matched the 2022 census with the public clinic registry across 791 areas and simulated where to open new ones.' },
-        { rotulo: 'Result', texto: 'I estimated 9,868 residents living more than 2 km from a clinic. Three new ones would bring that to 7,359, a 25% drop.' },
+        { rotulo: 'Result', texto: 'I estimated 9,868 residents living more than 2 km from a clinic. Three new ones would bring that to 7,359, a 25% drop. The study has not been submitted yet.' },
       ],
     },
   ],
@@ -347,7 +359,7 @@ export const en: Textos = {
       passos: [
         { rotulo: 'What I study', texto: 'Software engineering with a focus on artificial intelligence, in the PPGTI program: how to use AI to build better systems and solve real problems.' },
         { rotulo: 'What I did', texto: 'I took courses such as Data Science, Software Engineering, Geoprocessing, Entrepreneurship and Introduction to Scientific Research, and applied them in prototypes and studies with public data.' },
-        { rotulo: 'Result', texto: 'Traduz Saúde was accepted as scientific research, and a study of Campina Grande estimated how many residents live far from a clinic.' },
+        { rotulo: 'Result', texto: 'Traduz Saúde was accepted as scientific research. Another study, not yet submitted, estimated how many residents of Campina Grande live far from a clinic.' },
       ],
     },
     {

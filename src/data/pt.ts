@@ -18,6 +18,7 @@ export const pt: Textos = {
     verProjetos: 'Ver projetos',
     sobreMim: 'Sobre mim',
     oQueFaco: 'O que eu faço',
+    alemDoCodigo: 'Além do código',
     experiencia: 'Experiência',
     formacao: 'Formação',
     cursosTitulo: 'Cursos e certificações',
@@ -46,9 +47,20 @@ export const pt: Textos = {
   sobre: [
     'Sou engenheiro de software e trabalho com desenvolvimento desde 2021. Comecei na área de TI em 2019, no suporte da Unifacisa, em Campina Grande. Depois passei por Zup, Valtech, Midway e PicPay.',
     'Minha base é o back-end: Java, Spring Boot, AWS, microsserviços e mensageria. Também já desenvolvi para iOS com Swift e para Adobe Experience Manager.',
-    '**Também faço pesquisa científica.** No mestrado em Tecnologia da Informação do IFPB, levo problemas reais para a pesquisa e transformo o resultado em software. Entre os trabalhos estão o Traduz Saúde, **aceito como pesquisa científica**, e um estudo sobre o acesso às unidades de saúde de Campina Grande.',
+    '**Também faço pesquisa científica.** No mestrado em Tecnologia da Informação do IFPB, levo problemas reais para a pesquisa e transformo o resultado em software. O Traduz Saúde foi **aceito como pesquisa científica**. Também criei o LGPD Guard, que procura dados pessoais expostos em código, e tenho um estudo, ainda não submetido, sobre o acesso às unidades de saúde de Campina Grande.',
     'No tempo livre, transformo ideias em produtos para a comunidade em volta: barbearias, grupos de teatro e encontros da igreja.',
   ],
+
+  alemDoCodigo: {
+    intro:
+      'Não sou apenas engenheiro de software. Também sou estudante, compositor e jogador nas horas vagas.',
+    itens: [
+      { nome: 'Música', descricao: 'Componho minhas próprias músicas e toco violão, cavaquinho e teclado.' },
+      { nome: 'Futebol', descricao: 'Jogo bola sempre que sobra tempo.' },
+      { nome: 'Inglês', descricao: 'Gosto muito de estudar o idioma e já fiz um intercâmbio.' },
+      { nome: 'Em casa', descricao: 'Sou casado e gosto de filmes medievais.' },
+    ],
+  },
 
   especialidades: [
     {
@@ -281,7 +293,7 @@ export const pt: Textos = {
       passos: [
         { rotulo: 'O que estudo', texto: 'Quantas pessoas vivem longe de uma unidade básica de saúde na minha cidade.' },
         { rotulo: 'O que fiz', texto: 'Cruzei o Censo 2022 com o cadastro público de unidades em 791 setores e simulei onde abrir novas.' },
-        { rotulo: 'Resultado', texto: 'Estimei 9.868 moradores a mais de 2 km de uma unidade. Três novas baixariam o total para 7.359, uma redução de 25%.' },
+        { rotulo: 'Resultado', texto: 'Estimei 9.868 moradores a mais de 2 km de uma unidade. Três novas baixariam o total para 7.359, uma redução de 25%. O estudo ainda não foi submetido.' },
       ],
     },
   ],
@@ -348,7 +360,7 @@ export const pt: Textos = {
       passos: [
         { rotulo: 'O que estudo', texto: 'Engenharia de software com foco em inteligência artificial, no PPGTI: como usar a IA para construir sistemas melhores e resolver problemas reais.' },
         { rotulo: 'O que fiz', texto: 'Cursei disciplinas como Ciência de Dados, Engenharia de Software, Geoprocessamento, Empreendedorismo e Iniciação Científica, e levei o que aprendi para protótipos e estudos com dados públicos.' },
-        { rotulo: 'Resultado', texto: 'O Traduz Saúde foi aceito como pesquisa científica, e um estudo sobre Campina Grande estimou quantos moradores vivem longe de uma unidade de saúde.' },
+        { rotulo: 'Resultado', texto: 'O Traduz Saúde foi aceito como pesquisa científica. Outro estudo, ainda não submetido, estimou quantos moradores de Campina Grande vivem longe de uma unidade de saúde.' },
       ],
     },
     {

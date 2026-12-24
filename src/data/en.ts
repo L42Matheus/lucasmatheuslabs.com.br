@@ -215,15 +215,19 @@ export const en: Textos = {
         { texto: 'Code', url: gh('Projeto---sementinha-da-F-') },
       ],
     },
+    {
+      imagem: 'detetives-do-sertao',
+      alt: "The channel's characters in a small-town square in the sertão, following paw prints: an armadillo, a capybara with a magnifying glass, a donkey, a goat and a blue bird.",
+      nome: 'Pequenos Detetives do Sertão',
+      motivo:
+        "Bringing children mystery and detective adventures set in the sertão, Brazil's dry northeastern backlands.",
+      resultado:
+        'A YouTube channel, in Portuguese, where five characters, a capybara, an armadillo, a donkey, a goat and a bird, follow the clues in each adventure.',
+      links: [{ texto: 'Watch the channel', url: enderecos.detetivesDoSertao }],
+    },
   ],
 
   outros: [
-    {
-      nome: 'Pequenos Detetives do Sertão',
-      descricao: 'My YouTube channel, in Portuguese.',
-      tecnologias: ['YouTube'],
-      links: [{ texto: 'Watch the channel', url: enderecos.detetivesDoSertao }],
-    },
     {
       nome: 'LGPD Guard',
       descricao:

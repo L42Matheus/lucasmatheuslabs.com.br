@@ -217,15 +217,19 @@ export const pt: Textos = {
         { texto: 'Código', url: gh('Projeto---sementinha-da-F-') },
       ],
     },
+    {
+      imagem: 'detetives-do-sertao',
+      alt: 'Os personagens do canal na praça de uma cidade do sertão, seguindo pegadas: tatu, capivara com lupa, jumento, cabra e um pássaro azul.',
+      nome: 'Pequenos Detetives do Sertão',
+      motivo:
+        'Levar às crianças aventuras de mistério e investigação que se passam no sertão.',
+      resultado:
+        'Um canal no YouTube com cinco personagens, uma capivara, um tatu, um jumento, uma cabra e um pássaro, que seguem as pistas de cada aventura.',
+      links: [{ texto: 'Ver o canal', url: enderecos.detetivesDoSertao }],
+    },
   ],
 
   outros: [
-    {
-      nome: 'Pequenos Detetives do Sertão',
-      descricao: 'Meu canal no YouTube.',
-      tecnologias: ['YouTube'],
-      links: [{ texto: 'Ver o canal', url: enderecos.detetivesDoSertao }],
-    },
     {
       nome: 'LGPD Guard',
       descricao:

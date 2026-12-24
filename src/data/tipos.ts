@@ -9,9 +9,11 @@ export interface Link {
 export interface Caso {
   /** Nome da imagem em src/assets/, sem a extensão. */
   imagem: string;
+  /** Descrição da imagem, quando ela não é uma tela do app. */
+  alt?: string;
   nome: string;
   motivo: string;
-  como: string;
+  como?: string;
   resultado: string;
   links: Link[];
 }

@@ -22,7 +22,7 @@ if (!tela) throw new Error(`Falta a imagem src/assets/${caso.imagem}`);
     <div class="quadro">
       <Image
         src={tela}
-        alt={r.tela.replace('{nome}', caso.nome)}
+        alt={caso.alt ?? r.tela.replace('{nome}', caso.nome)}
         widths={[480, 800, 1280]}
         sizes="(max-width: 900px) 92vw, 50vw"
       />
@@ -35,8 +35,8 @@ if (!tela) throw new Error(`Falta a imagem src/assets/${caso.imagem}`);
     <dl>
       <dt>{r.motivo}</dt>
       <dd>{caso.motivo}</dd>
-      <dt>{r.como}</dt>
-      <dd>{caso.como}</dd>
+      {caso.como && <dt>{r.como}</dt>}
+      {caso.como && <dd>{caso.como}</dd>}
       <dt>{r.resultado}</dt>
       <dd>{caso.resultado}</dd>
     </dl>

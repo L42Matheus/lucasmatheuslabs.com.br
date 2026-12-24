@@ -1,5 +1,6 @@
 ---
 import Morcego from './Morcego.astro';
+import Revoada from './Revoada.astro';
 import { enderecos, type Textos } from '../data/tipos';
 
 interface Props {
@@ -14,6 +15,7 @@ const fim = perfil.frase.slice(corte);
 ---
 
 <div class="abertura" id="inicio">
+  <Revoada />
   <h1>{perfil.nome.split(' ').map((n) => <><span>{n}</span>{' '}</>)}</h1>
   <p class="resumo">{perfil.resumo}</p>
 

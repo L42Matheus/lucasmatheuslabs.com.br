@@ -1,6 +1,11 @@
 ---
 import Morcego from './Morcego.astro';
-import { perfil } from '../data/site';
+import { enderecos, type Textos } from '../data/tipos';
+
+interface Props {
+  textos: Textos;
+}
+const { perfil, rotulos: r, outroIdioma } = Astro.props.textos;
 
 // A última palavra e o morcego ficam juntos na mesma linha.
 const corte = perfil.frase.lastIndexOf(' ') + 1;
@@ -9,13 +14,18 @@ const fim = perfil.frase.slice(corte);
 ---
 
 <header class="abertura" id="inicio">
-  <nav aria-label="Principal">
-    <a href="#sobre">Sobre</a>
-    <a href="#curriculo">Currículo</a>
-    <a href="#cursos">Cursos</a>
-    <a href="#projetos">Projetos</a>
-    <a href="#contato">Contato</a>
-  </nav>
+  <div class="topo">
+    <a class="idioma" href={outroIdioma.caminho} lang={outroIdioma.idioma} hreflang={outroIdioma.idioma}>
+      {outroIdioma.texto}
+    </a>
+    <nav aria-label={r.menu}>
+      <a href="#sobre">{r.sobre}</a>
+      <a href="#curriculo">{r.curriculo}</a>
+      <a href="#cursos">{r.cursos}</a>
+      <a href="#projetos">{r.projetos}</a>
+      <a href="#contato">{r.contato}</a>
+    </nav>
+  </div>
 
   <h1>{perfil.nome}</h1>
   <p class="resumo">{perfil.resumo}</p>
@@ -25,9 +35,9 @@ const fim = perfil.frase.slice(corte);
     <div>
       <p>{perfil.apresentacao}</p>
       <p class="acoes">
-        <a class="botao" href="#projetos">Ver projetos</a>
-        <a href={perfil.github}>GitHub</a>
-        <a href={perfil.linkedin}>LinkedIn</a>
+        <a class="botao" href="#projetos">{r.verProjetos}</a>
+        <a href={enderecos.github}>GitHub</a>
+        <a href={enderecos.linkedin}>LinkedIn</a>
       </p>
     </div>
   </div>

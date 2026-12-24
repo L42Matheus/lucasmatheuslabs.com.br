@@ -88,11 +88,20 @@ p {
   background: var(--azul);
   color: #fff;
 }
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 24px;
+  padding: 14px 0;
+}
+.idioma {
+  padding: 10px 0;
+  font-weight: 600;
+}
 nav {
   display: flex;
-  justify-content: flex-end;
   gap: clamp(10px, 3vw, 36px);
-  padding: 14px 0;
 }
 nav a {
   padding: 10px 0;
@@ -417,6 +426,12 @@ h4 {
   }
 }
 @media (max-width: 600px) {
+  .topo {
+    flex-direction: column;
+  }
+  .idioma {
+    align-self: flex-end;
+  }
   nav {
     justify-content: space-between;
     font-size: 14px;

@@ -1,0 +1,37 @@
+---
+import Morcego from './Morcego.astro';
+---
+
+{/* O morcego traz um envelope, solta e a carta abre. Sem animação, a cena já aparece pronta. */}
+<svg class="carteiro" viewBox="0 0 320 256" aria-hidden="true">
+  <g class="entrega">
+    <g class="envelope">
+      <path class="escuro aba-aberta" d="M62 130 143 66q7-6 14 0l81 64z"></path>
+      <rect class="escuro" x="60" y="128" width="180" height="118" rx="10"></rect>
+      <g class="carta">
+        <rect x="80" y="76" width="140" height="112" rx="6"></rect>
+        <text x="150" y="146" text-anchor="middle">@</text>
+      </g>
+      <path d="M60 134 150 188 240 134V236a10 10 0 0 1-10 10H70a10 10 0 0 1-10-10z"></path>
+      <path class="aba-fechada" d="M62 130H238L157 190q-7 5-14 0z"></path>
+    </g>
+    <g class="mensageiro">
+      <Morcego classe="voador" x="200" y="6" width="112" height="65" />
+    </g>
+  </g>
+</svg>
+
+<script>
+  const cena = document.querySelector('.carteiro');
+  if (cena && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    cena.classList.add('espera');
+    new IntersectionObserver(
+      ([entrada], observador) => {
+        if (!entrada.isIntersecting) return;
+        observador.disconnect();
+        cena.classList.replace('espera', 'chega');
+      },
+      { threshold: 0.5 },
+    ).observe(cena);
+  }
+</script>

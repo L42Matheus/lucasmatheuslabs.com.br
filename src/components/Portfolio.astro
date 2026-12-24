@@ -3,6 +3,7 @@ import '@fontsource-variable/schibsted-grotesk';
 import '../styles/site.css';
 import { Image } from 'astro:assets';
 import Abertura from './Abertura.astro';
+import Carteiro from './Carteiro.astro';
 import Caso from './Caso.astro';
 import Mural from './Mural.astro';
 import Passos from './Passos.astro';
@@ -223,6 +224,7 @@ const imagem = new URL(textos.imagem, Astro.site);
           <a href={enderecos.github}>GitHub</a>
         </p>
       </div>
+      <Carteiro />
     </footer>
   </body>
 </html>

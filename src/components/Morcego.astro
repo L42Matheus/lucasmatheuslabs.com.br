@@ -1,4 +1,8 @@
-<svg class="morcego" viewBox="0 0 48 28" aria-hidden="true">
+---
+const { classe = 'morcego', ...resto } = Astro.props;
+---
+
+<svg class={classe} viewBox="0 0 48 28" aria-hidden="true" {...resto}>
   <path
     class="asas"
     d="M24 9H20.500C18 10 16 9 14 3 9 4 3 9 1 18c3-2.500 7-2.500 9.500 1C13 16.500 17 17 19 20.500c2 0 4 2.500 5 4 1-1.500 3-4 5-4 2-3.500 6-4 8.500-1.500 2.500-3.500 6.500-3.500 9.500-1C45 9 39 4 34 3c-2 6-4 7-6.500 6z"

@@ -645,6 +645,12 @@ details[open]::details-content {
 
 /* Contato */
 .contato {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  overflow: clip;
   padding: var(--vao) var(--lado);
   background: var(--amarelo);
 }
@@ -654,10 +660,41 @@ details[open]::details-content {
 }
 .email {
   margin-top: 28px;
-  font-size: clamp(1.45rem, 5.6vw, 4.6rem);
+  font-size: clamp(1.45rem, 5vw, 4.2rem);
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1.15;
+}
+.carteiro {
+  width: clamp(210px, 23vw, 340px);
+  overflow: visible;
+}
+.carteiro .envelope > *,
+.carta rect {
+  fill: #fff;
+  stroke: var(--tinta);
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+.carteiro .envelope > .escuro {
+  fill: var(--tinta);
+}
+.carta text {
+  fill: var(--tinta);
+  stroke: none;
+  font-size: 68px;
+  font-weight: 800;
+}
+.aba-aberta,
+.aba-fechada {
+  transform-origin: 150px 130px;
+}
+.aba-fechada {
+  transform: scaleY(0);
+  visibility: hidden;
+}
+.espera {
+  visibility: hidden;
 }
 .email a {
   text-decoration-thickness: 0.05em;
@@ -692,6 +729,34 @@ details[open]::details-content {
   }
   .frase:hover .asas {
     animation: bater 0.18s ease-in-out infinite alternate;
+  }
+
+  .chega .entrega {
+    animation: trazer 1.9s cubic-bezier(0.3, 0, 0.25, 1) both;
+  }
+  .chega .mensageiro {
+    animation: soltar 0.8s 1.9s cubic-bezier(0.35, 0, 0.25, 1) both;
+  }
+  .voador .asas {
+    animation: none;
+  }
+  .chega .asas {
+    animation: bater 0.2s ease-in-out 18 alternate;
+  }
+  .chega .aba-fechada {
+    animation: fechada 0.2s 2.3s ease-in both;
+  }
+  .chega .aba-aberta {
+    animation: aberta 0.2s 2.5s ease-out both;
+  }
+  .chega .carta {
+    animation: revelar 0.7s 2.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .contato:has(.email a:hover) .asas {
+    animation: bater 0.18s ease-in-out infinite alternate;
+  }
+  .contato:has(.email a:hover) .carta {
+    animation: pular 0.5s ease-in-out infinite alternate;
   }
 
   .anima .laudo::after {
@@ -756,6 +821,47 @@ details[open]::details-content {
 @keyframes bater {
   to {
     transform: scaleY(0.25) translateY(-8px);
+  }
+}
+@keyframes trazer {
+  0% {
+    transform: translate(420px, -190px) rotate(-14deg);
+  }
+  45% {
+    transform: translate(110px, -70px) rotate(10deg);
+  }
+  75% {
+    transform: translate(-14px, -26px) rotate(-5deg);
+  }
+}
+@keyframes soltar {
+  from {
+    transform: translate(-106px, 62px);
+  }
+}
+@keyframes fechada {
+  from {
+    transform: none;
+    visibility: visible;
+  }
+  to {
+    transform: scaleY(0);
+    visibility: visible;
+  }
+}
+@keyframes aberta {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes revelar {
+  from {
+    transform: translateY(56px);
+  }
+}
+@keyframes pular {
+  to {
+    transform: translateY(-8px);
   }
 }
 @keyframes ler {

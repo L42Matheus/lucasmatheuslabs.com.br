@@ -62,6 +62,7 @@ export const pt: Textos = {
         alt: 'Lucas sorri e toca violão ao lado de uma mulher de cabelos longos.',
         nome: 'Música',
         descricao: 'Componho minhas próprias músicas e toco violão, cavaquinho e teclado.',
+        link: { antes: 'Também toco no', texto: '@ministerio.renascercg', url: enderecos.ministerio },
       },
       {
         foto: 'futebol',

@@ -239,6 +239,9 @@ section > h2 {
   margin-top: 12px;
   color: var(--suave);
 }
+.mural a {
+  overflow-wrap: anywhere;
+}
 .mural strong {
   display: block;
   color: var(--tinta);

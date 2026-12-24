@@ -62,6 +62,7 @@ export const en: Textos = {
         alt: 'Lucas smiling and playing the guitar next to a woman with long hair.',
         nome: 'Music',
         descricao: 'I write my own songs and play the guitar, the keyboard and the cavaquinho, a small Brazilian guitar.',
+        link: { antes: 'I also play with', texto: '@ministerio.renascercg', url: enderecos.ministerio },
       },
       {
         foto: 'futebol',

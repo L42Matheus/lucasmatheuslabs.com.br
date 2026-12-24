@@ -25,6 +25,8 @@ export interface Momento {
   alt: string;
   nome: string;
   descricao: string;
+  /** Frase com link, mostrada depois da descrição. */
+  link?: { antes: string; texto: string; url: string };
 }
 
 /** Projeto sem tela, mostrado em uma linha. */
@@ -89,6 +91,7 @@ export const enderecos = {
   barbeariaDoZe: 'https://barbeariadoze.up.railway.app/',
   naqueBarber: 'https://naque-barber.up.railway.app/',
   detetivesDoSertao: 'https://www.youtube.com/@detetivesdosertao',
+  ministerio: 'https://www.instagram.com/ministerio.renascercg',
   sementinhas: 'https://sementinhas-da-fe-production.up.railway.app/',
 };
 

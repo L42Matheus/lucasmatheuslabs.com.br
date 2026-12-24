@@ -83,9 +83,9 @@ export const en: Textos = {
       },
       {
         foto: 'cachorros',
-        alt: 'Two dogs lying side by side, one brindle and one white.',
+        alt: 'Collage of three dogs: one black and tan with upright ears, one brindle and one white.',
         nome: 'Dogs',
-        descricao: 'Two companions who never miss a chance to play.',
+        descricao: 'Three companions who never miss a chance to play.',
       },
       {
         foto: 'cachorro-morcego',

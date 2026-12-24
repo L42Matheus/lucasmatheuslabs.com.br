@@ -83,9 +83,9 @@ export const pt: Textos = {
       },
       {
         foto: 'cachorros',
-        alt: 'Dois cachorros deitados lado a lado, um rajado e um branco.',
+        alt: 'Montagem com três cachorros: um preto e caramelo de orelhas em pé, um rajado e um branco.',
         nome: 'Cachorros',
-        descricao: 'Dois companheiros que não perdem uma brincadeira.',
+        descricao: 'Três companheiros que não perdem uma brincadeira.',
       },
       {
         foto: 'cachorro-morcego',

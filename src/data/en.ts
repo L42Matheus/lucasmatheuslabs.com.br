@@ -186,7 +186,7 @@ export const en: Textos = {
     imagem: 'quemjoga-computador',
     nome: 'QuemJoga',
     motivo:
-      'Every pickup game takes the same work: finding out who is coming, splitting the teams and collecting the money.',
+      'Organizing the pickup game on WhatsApp was a mess: several lists at once, messages lost in the chat and nobody quite sure who was playing. Then someone still had to split the teams and collect the money from each player.',
     como: 'Python, FastAPI, React and PostgreSQL.',
     resultado:
       "A live app for soccer, volleyball and basketball, with attendance, teams, payments, live scores and each player's history.",

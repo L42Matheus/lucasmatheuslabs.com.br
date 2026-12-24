@@ -188,7 +188,7 @@ export const pt: Textos = {
     imagem: 'quemjoga-computador',
     nome: 'QuemJoga',
     motivo:
-      'Todo racha tem o mesmo trabalho: saber quem vai, dividir os times e cobrar o pagamento de cada um.',
+      'Organizar o racha pelo WhatsApp era uma bagunça: várias listas ao mesmo tempo, recados perdidos no meio da conversa e ninguém sabia ao certo quem ia jogar. Ainda faltava dividir os times e cobrar o pagamento de cada um.',
     como: 'Python, FastAPI, React e PostgreSQL.',
     resultado:
       'Um app no ar para futebol, vôlei e basquete, com confirmação de presença, times, pagamentos, placar ao vivo e o histórico de cada atleta.',

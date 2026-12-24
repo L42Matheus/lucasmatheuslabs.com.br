@@ -19,6 +19,7 @@ export const pt: Textos = {
     sobreMim: 'Sobre mim',
     oQueFaco: 'O que eu faço',
     alemDoCodigo: 'Além do código',
+    tecnologias: 'Tecnologias e idiomas',
     experiencia: 'Experiência',
     formacao: 'Formação',
     cursosTitulo: 'Cursos e certificações',
@@ -46,7 +47,6 @@ export const pt: Textos = {
 
   sobre: [
     'Sou engenheiro de software e trabalho com desenvolvimento desde 2021. Comecei na área de TI em 2019, no suporte da Unifacisa, em Campina Grande. Depois passei por Zup, Valtech, Midway e PicPay.',
-    'Minha base é o back-end: Java, Spring Boot, AWS, microsserviços e mensageria. Também já desenvolvi para iOS com Swift e para Adobe Experience Manager.',
     '**Também faço pesquisa científica.** No mestrado em Tecnologia da Informação do IFPB, levo problemas reais para a pesquisa e transformo o resultado em software. O Traduz Saúde foi **aceito como pesquisa científica**. Também criei o LGPD Guard, que procura dados pessoais expostos em código, e tenho um estudo, ainda não submetido, sobre o acesso às unidades de saúde de Campina Grande.',
     'No tempo livre, transformo ideias em produtos para a comunidade em volta: barbearias, grupos de teatro e encontros da igreja.',
   ],
@@ -61,6 +61,12 @@ export const pt: Textos = {
       { nome: 'Em casa', descricao: 'Sou casado e gosto de filmes medievais.' },
     ],
   },
+
+  introducao: [
+    { rotulo: 'O que estudo', texto: 'Engenharia de software com foco em inteligência artificial, sempre a partir de um problema que alguém tem de verdade.' },
+    { rotulo: 'Como trabalho', texto: 'Construo sistemas completos, do serviço que roda por trás até a tela que a pessoa usa. Já trabalhei com contas digitais, meios de pagamento e um portal de seguradora.' },
+    { rotulo: 'Resultado', texto: 'Sete aplicativos próprios no ar, para saúde, esporte, teatro, barbearias e igreja, e uma pesquisa científica aceita.' },
+  ],
 
   especialidades: [
     {

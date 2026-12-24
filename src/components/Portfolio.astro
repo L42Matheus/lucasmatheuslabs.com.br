@@ -21,6 +21,7 @@ const {
   especialidades,
   experiencias,
   formacao,
+  introducao,
   outroIdioma,
   outros,
   perfil,
@@ -74,21 +75,12 @@ const imagem = new URL(textos.imagem, Astro.site);
         </div>
         <div class="faco">
           <h3>{r.oQueFaco}</h3>
-          <dl>
-            {
-              especialidades.map((e) => (
-                <div>
-                  <dt>{e.nome}</dt>
-                  <dd>{e.descricao}</dd>
-                </div>
-              ))
-            }
-          </dl>
+          <Passos passos={introducao} />
         </div>
         <div class="alem">
           <h3>{r.alemDoCodigo}</h3>
           <p>{alemDoCodigo.intro}</p>
-          <dl>
+          <dl class="colunas">
             {
               alemDoCodigo.itens.map((i) => (
                 <div>
@@ -135,6 +127,17 @@ const imagem = new URL(textos.imagem, Astro.site);
             ))
           }
         </ol>
+        <h3 class="parte">{r.tecnologias}</h3>
+        <dl class="colunas tres">
+          {
+            especialidades.map((e) => (
+              <div>
+                <dt>{e.nome}</dt>
+                <dd>{e.descricao}</dd>
+              </div>
+            ))
+          }
+        </dl>
       </section>
 
       <section id="cursos" class="cursos">

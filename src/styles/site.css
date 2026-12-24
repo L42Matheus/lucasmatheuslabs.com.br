@@ -210,11 +210,17 @@ section > h2 {
   max-width: 62ch;
   margin-top: 8px;
 }
-.alem dl {
+.colunas {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
   gap: 24px 32px;
   margin-top: 24px;
+}
+.colunas.tres {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+}
+.curriculo ol + .parte {
+  margin-top: clamp(48px, 6vw, 80px);
 }
 .texto {
   display: grid;

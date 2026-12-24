@@ -1,0 +1,47 @@
+---
+import type { MarkdownLayoutProps } from 'astro';
+import { listarArtigos, type DadosDoArtigo } from '../data/artigos';
+import { en } from '../data/en';
+import { pt } from '../data/pt';
+import { enderecos } from '../data/tipos';
+import Base from './Base.astro';
+import Topo from './Topo.astro';
+
+type Props = MarkdownLayoutProps<DadosDoArtigo>;
+const { frontmatter: a, url } = Astro.props;
+const textos = a.idioma === 'en' ? en : pt;
+const { rotulos: r, outroIdioma, perfil } = textos;
+const caminho = `${url}/`;
+const outros = (await listarArtigos(a.idioma)).filter((x) => x.caminho !== caminho);
+const dia = new Date(a.data);
+const data = dia.toLocaleDateString(a.idioma, { dateStyle: 'long', timeZone: 'UTC' });
+---
+
+<Base
+  idioma={a.idioma}
+  titulo={`${a.titulo} | ${perfil.nome}`}
+  descricao={a.resumo}
+  caminho={caminho}
+  outroIdioma={{ caminho: a.outro, idioma: outroIdioma.idioma }}
+  imagem={textos.imagem}
+  tipo="article"
+>
+  <Topo textos={textos} outro={a.outro} artigo />
+  <main>
+    <div class="capa">
+      <h1>{a.titulo}</h1>
+      <p class="resumo">{a.resumo}</p>
+      <time datetime={dia.toISOString().slice(0, 10)}>{data}</time>
+    </div>
+    <div class="artigo">
+      <slot />
+    </div>
+  </main>
+  <footer class="continua">
+    <h2>{r.continueLendo}</h2>
+    <ul>
+      {outros.slice(0, 3).map((x) => <li><a href={x.caminho}>{x.titulo}</a></li>)}
+    </ul>
+    <p>{textos.contato} <a href={`mailto:${enderecos.email}`}>{enderecos.email}</a></p>
+  </footer>
+</Base>

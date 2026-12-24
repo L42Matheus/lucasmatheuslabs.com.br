@@ -1,0 +1,83 @@
+---
+import type { Traducao } from '../data/tipos';
+
+interface Props {
+  textos: Traducao;
+}
+const { textos: t } = Astro.props;
+
+// Separa "[dado pessoal]" e "{termo}" do texto comum de cada linha.
+const laudo = t.laudo.map((linha) =>
+  linha
+    .split(/(\[.*?\]|\{.*?\})/)
+    .filter(Boolean)
+    .map((parte) => {
+      const tipo = parte[0] === '[' ? 'pessoal' : parte[0] === '{' ? 'termo' : 'texto';
+      return { tipo, texto: tipo === 'texto' ? parte : parte.slice(1, -1) };
+    }),
+);
+---
+
+<figure class="traducao">
+  <div class="lados">
+    <div class="laudo">
+      <h4>{t.tituloLaudo}</h4>
+      {
+        laudo.map((partes) => (
+          <p>
+            {partes.map(({ tipo, texto }) => {
+              if (tipo === 'pessoal') return <span class="pessoal">{texto}</span>;
+              if (tipo === 'texto') return texto;
+              return (
+                <button type="button" class="termo" data-explica={t.glossario[texto]}>
+                  {texto}
+                </button>
+              );
+            })}
+          </p>
+        ))
+      }
+    </div>
+    <div class="simples">
+      <h4>{t.tituloSimples}</h4>
+      {t.simples.map((frase, i) => <p style={`--i:${i}`}>{frase}</p>)}
+      <p class="glossario" aria-live="polite">{t.dica}</p>
+    </div>
+  </div>
+  <figcaption>
+    {t.aviso}
+    <button type="button" class="repetir">{t.repetir}</button>
+  </figcaption>
+</figure>
+
+<script>
+  const figura = document.querySelector<HTMLElement>('.traducao')!;
+  const glossario = figura.querySelector<HTMLElement>('.glossario')!;
+
+  // Sem JavaScript, o exemplo já aparece traduzido; com ele, a tradução acontece ao chegar na tela.
+  function traduzir() {
+    figura.classList.remove('anima');
+    void figura.offsetWidth;
+    figura.classList.add('anima');
+  }
+  const vista = new IntersectionObserver(
+    ([entrada]) => {
+      if (!entrada.isIntersecting) return;
+      vista.disconnect();
+      traduzir();
+    },
+    { threshold: 0.35 },
+  );
+  vista.observe(figura);
+  figura.querySelector('.repetir')!.addEventListener('click', traduzir);
+
+  const termos = figura.querySelectorAll<HTMLButtonElement>('.termo');
+  for (const termo of termos) {
+    termo.addEventListener('click', () => {
+      termos.forEach((x) => x.setAttribute('aria-pressed', String(x === termo)));
+      const nome = document.createElement('strong');
+      nome.textContent = `${termo.textContent!.trim()}: `;
+      glossario.replaceChildren(nome, termo.dataset.explica ?? '');
+    });
+  }
+</script>

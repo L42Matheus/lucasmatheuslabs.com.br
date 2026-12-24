@@ -1,0 +1,31 @@
+---
+import Morcego from './Morcego.astro';
+import { enderecos, type Textos } from '../data/tipos';
+
+interface Props {
+  textos: Textos;
+}
+const { perfil, rotulos: r } = Astro.props.textos;
+
+// A última palavra e o morcego ficam juntos na mesma linha.
+const corte = perfil.frase.lastIndexOf(' ') + 1;
+const inicio = perfil.frase.slice(0, corte);
+const fim = perfil.frase.slice(corte);
+---
+
+<div class="abertura" id="inicio">
+  <h1>{perfil.nome.split(' ').map((n) => <><span>{n}</span>{' '}</>)}</h1>
+  <p class="resumo">{perfil.resumo}</p>
+
+  <div class="intro">
+    <p class="frase">{inicio}<span>{fim}<Morcego /></span></p>
+    <div>
+      <p>{perfil.apresentacao}</p>
+      <p class="acoes">
+        <a class="botao" href="#projetos">{r.verProjetos}</a>
+        <a href={enderecos.github}>GitHub</a>
+        <a href={enderecos.linkedin}>LinkedIn</a>
+      </p>
+    </div>
+  </div>
+</div>

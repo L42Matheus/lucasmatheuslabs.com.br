@@ -1,0 +1,19 @@
+---
+import type { Passo } from '../data/tipos';
+
+interface Props {
+  passos: Passo[];
+}
+const { passos } = Astro.props;
+---
+
+<dl class="passos">
+  {
+    passos.map((p) => (
+      <div>
+        <dt>{p.rotulo}</dt>
+        <dd>{p.texto}</dd>
+      </div>
+    ))
+  }
+</dl>

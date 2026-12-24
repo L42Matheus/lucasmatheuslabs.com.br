@@ -47,7 +47,7 @@ export const en: Textos = {
 
   sobre: [
     "I'm a software engineer and have worked in development since 2021. I started out in IT in 2019, doing support at Unifacisa in Campina Grande, Brazil. After that I worked at Zup, Valtech, Midway and PicPay.",
-    "**I also do scientific research.** In my master's in Information Technology at IFPB, a federal institute in Paraíba, Brazil, I take real problems into research and turn the results into software. Traduz Saúde was **accepted as scientific research**. I also built LGPD Guard, which looks for personal data exposed in code, and have a study, not yet submitted, on access to public clinics in Campina Grande.",
+    "**I also do scientific research.** In my master's in Information Technology at IFPB, a federal institute in Paraíba, Brazil, I take real problems into research and turn the results into software. I have **two accepted research projects**, including Traduz Saúde, and more in progress. I also built LGPD Guard, which looks for personal data exposed in code, and have a study, not yet submitted, on access to public clinics in Campina Grande.",
     'In my free time, I turn ideas into products for the community around me: barbershops, theater groups and church gatherings.',
   ],
 
@@ -65,7 +65,7 @@ export const en: Textos = {
   introducao: [
     { rotulo: 'What I study', texto: 'Software engineering with a focus on artificial intelligence, always starting from a problem someone really has.' },
     { rotulo: 'How I work', texto: "I build complete systems, from the service running behind the scenes to the screen people use. I've worked on digital accounts, payments and an insurance company's portal." },
-    { rotulo: 'Result', texto: 'Seven apps of my own online, for health, sports, theater, barbershops and church, and one accepted scientific research project.' },
+    { rotulo: 'Result', texto: 'Seven apps of my own online, for health, sports, theater, barbershops and church. I also have two accepted scientific research projects and more in progress.' },
   ],
 
   especialidades: [
@@ -368,7 +368,7 @@ export const en: Textos = {
       passos: [
         { rotulo: 'What I study', texto: 'Software engineering with a focus on artificial intelligence, in the PPGTI program: how to use AI to build better systems and solve real problems.' },
         { rotulo: 'What I did', texto: 'I took courses such as Data Science, Software Engineering, Geoprocessing, Entrepreneurship and Introduction to Scientific Research, and applied them in prototypes and studies with public data.' },
-        { rotulo: 'Result', texto: 'Traduz Saúde was accepted as scientific research. Another study, not yet submitted, estimated how many residents of Campina Grande live far from a clinic.' },
+        { rotulo: 'Result', texto: 'Two accepted scientific research projects, including Traduz Saúde, and more in progress. One study, not yet submitted, estimated how many residents of Campina Grande live far from a clinic.' },
       ],
     },
     {

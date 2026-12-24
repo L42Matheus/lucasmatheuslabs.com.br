@@ -47,7 +47,7 @@ export const pt: Textos = {
 
   sobre: [
     'Sou engenheiro de software e trabalho com desenvolvimento desde 2021. Comecei na área de TI em 2019, no suporte da Unifacisa, em Campina Grande. Depois passei por Zup, Valtech, Midway e PicPay.',
-    '**Também faço pesquisa científica.** No mestrado em Tecnologia da Informação do IFPB, levo problemas reais para a pesquisa e transformo o resultado em software. O Traduz Saúde foi **aceito como pesquisa científica**. Também criei o LGPD Guard, que procura dados pessoais expostos em código, e tenho um estudo, ainda não submetido, sobre o acesso às unidades de saúde de Campina Grande.',
+    '**Também faço pesquisa científica.** No mestrado em Tecnologia da Informação do IFPB, levo problemas reais para a pesquisa e transformo o resultado em software. Já tenho **duas pesquisas aceitas**, entre elas o Traduz Saúde, e outras em andamento. Também criei o LGPD Guard, que procura dados pessoais expostos em código, e tenho um estudo, ainda não submetido, sobre o acesso às unidades de saúde de Campina Grande.',
     'No tempo livre, transformo ideias em produtos para a comunidade em volta: barbearias, grupos de teatro e encontros da igreja.',
   ],
 
@@ -65,7 +65,7 @@ export const pt: Textos = {
   introducao: [
     { rotulo: 'O que estudo', texto: 'Engenharia de software com foco em inteligência artificial, sempre a partir de um problema que alguém tem de verdade.' },
     { rotulo: 'Como trabalho', texto: 'Construo sistemas completos, do serviço que roda por trás até a tela que a pessoa usa. Já trabalhei com contas digitais, meios de pagamento e um portal de seguradora.' },
-    { rotulo: 'Resultado', texto: 'Sete aplicativos próprios no ar, para saúde, esporte, teatro, barbearias e igreja, e uma pesquisa científica aceita.' },
+    { rotulo: 'Resultado', texto: 'Sete aplicativos próprios no ar, para saúde, esporte, teatro, barbearias e igreja. Também tenho duas pesquisas científicas aceitas e outras em andamento.' },
   ],
 
   especialidades: [
@@ -369,7 +369,7 @@ export const pt: Textos = {
       passos: [
         { rotulo: 'O que estudo', texto: 'Engenharia de software com foco em inteligência artificial, no PPGTI: como usar a IA para construir sistemas melhores e resolver problemas reais.' },
         { rotulo: 'O que fiz', texto: 'Cursei disciplinas como Ciência de Dados, Engenharia de Software, Geoprocessamento, Empreendedorismo e Iniciação Científica, e levei o que aprendi para protótipos e estudos com dados públicos.' },
-        { rotulo: 'Resultado', texto: 'O Traduz Saúde foi aceito como pesquisa científica. Outro estudo, ainda não submetido, estimou quantos moradores de Campina Grande vivem longe de uma unidade de saúde.' },
+        { rotulo: 'Resultado', texto: 'Duas pesquisas científicas aceitas, entre elas o Traduz Saúde, e outras em andamento. Um estudo, ainda não submetido, estimou quantos moradores de Campina Grande vivem longe de uma unidade de saúde.' },
       ],
     },
     {

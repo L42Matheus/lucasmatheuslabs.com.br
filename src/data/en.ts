@@ -370,7 +370,7 @@ export const en: Textos = {
     },
     {
       empresa: 'Zup Innovation',
-      cargo: 'Junior Back-end Developer',
+      cargo: 'Mid-level Back-end Developer',
       periodo: '2021 – 2022',
       modelo: 'Remote',
       passos: [

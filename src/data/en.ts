@@ -196,6 +196,29 @@ export const en: Textos = {
 
   casos: [
     {
+      imagem: 'detetives-do-sertao',
+      alt: "The channel's characters in a small-town square in the sertão, following paw prints: an armadillo, a capybara with a magnifying glass, a donkey, a goat and a blue bird.",
+      nome: 'Pequenos Detetives do Sertão',
+      motivo:
+        "Bringing children mystery and detective adventures set in the sertão, Brazil's dry northeastern backlands.",
+      resultado:
+        'A YouTube channel, in Portuguese, where five characters, a capybara, an armadillo, a donkey, a goat and a bird, follow the clues in each adventure.',
+      links: [{ texto: 'Watch the channel', url: enderecos.detetivesDoSertao }],
+    },
+    {
+      imagem: 'sementinhas-da-fe',
+      nome: 'Sementinhas da Fé',
+      motivo:
+        'Telling children Bible stories in a way they can play, not just listen to.',
+      como: 'JavaScript and Node.js, as an installable web app (PWA).',
+      resultado:
+        'Ten stories across four worlds, with 40 playable scenes, prayers and narrated activities.',
+      links: [
+        { texto: 'Visit site', url: enderecos.sementinhas },
+        { texto: 'Code', url: gh('Projeto---sementinha-da-F-') },
+      ],
+    },
+    {
       imagem: 'teatro',
       nome: 'Teatro EAC',
       motivo:
@@ -245,29 +268,6 @@ export const en: Textos = {
         { texto: 'Visit site', url: enderecos.naqueBarber },
         { texto: 'Code', url: gh('Naque-Barber') },
       ],
-    },
-    {
-      imagem: 'sementinhas-da-fe',
-      nome: 'Sementinhas da Fé',
-      motivo:
-        'Telling children Bible stories in a way they can play, not just listen to.',
-      como: 'JavaScript and Node.js, as an installable web app (PWA).',
-      resultado:
-        'Ten stories across four worlds, with 40 playable scenes, prayers and narrated activities.',
-      links: [
-        { texto: 'Visit site', url: enderecos.sementinhas },
-        { texto: 'Code', url: gh('Projeto---sementinha-da-F-') },
-      ],
-    },
-    {
-      imagem: 'detetives-do-sertao',
-      alt: "The channel's characters in a small-town square in the sertão, following paw prints: an armadillo, a capybara with a magnifying glass, a donkey, a goat and a blue bird.",
-      nome: 'Pequenos Detetives do Sertão',
-      motivo:
-        "Bringing children mystery and detective adventures set in the sertão, Brazil's dry northeastern backlands.",
-      resultado:
-        'A YouTube channel, in Portuguese, where five characters, a capybara, an armadillo, a donkey, a goat and a bird, follow the clues in each adventure.',
-      links: [{ texto: 'Watch the channel', url: enderecos.detetivesDoSertao }],
     },
   ],
 

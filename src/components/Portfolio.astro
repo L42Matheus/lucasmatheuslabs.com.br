@@ -4,6 +4,7 @@ import '../styles/site.css';
 import { Image } from 'astro:assets';
 import Abertura from './Abertura.astro';
 import Caso from './Caso.astro';
+import Mural from './Mural.astro';
 import Passos from './Passos.astro';
 import Traducao from './Traducao.astro';
 import telaPequena from '../assets/quemjoga-celular.png';
@@ -22,6 +23,7 @@ const {
   experiencias,
   formacao,
   introducao,
+  lgpdGuard,
   outroIdioma,
   outros,
   perfil,
@@ -80,16 +82,7 @@ const imagem = new URL(textos.imagem, Astro.site);
         <div class="alem">
           <h3>{r.alemDoCodigo}</h3>
           <p>{alemDoCodigo.intro}</p>
-          <dl class="colunas">
-            {
-              alemDoCodigo.itens.map((i) => (
-                <div>
-                  <dt>{i.nome}</dt>
-                  <dd>{i.descricao}</dd>
-                </div>
-              ))
-            }
-          </dl>
+          <Mural itens={alemDoCodigo.itens} />
         </div>
       </section>
 
@@ -151,13 +144,6 @@ const imagem = new URL(textos.imagem, Astro.site);
           <p>{projetosIntro}</p>
         </div>
 
-        <div class="traduz">
-          <Caso caso={traduzSaude} rotulos={r}>
-            <p class="selo" slot="selo">{traduzSaude.selo}</p>
-          </Caso>
-          <Traducao textos={traduzSaude.exemplo} />
-        </div>
-
         <Caso caso={quemjoga} rotulos={r}>
           <Image
             class="celular"
@@ -198,12 +184,27 @@ const imagem = new URL(textos.imagem, Astro.site);
           <h2>{r.pesquisa}</h2>
           <p>{pesquisaIntro}</p>
         </div>
+        <div class="casos aceitos">
+          {
+            [traduzSaude, lgpdGuard].map((c) => (
+              <Caso caso={c} rotulos={r}>
+                <p class="selo" slot="selo">
+                  {c.selo}
+                </p>
+              </Caso>
+            ))
+          }
+        </div>
+        <details class="exemplo">
+          <summary>{r.verExemplo}</summary>
+          <Traducao textos={traduzSaude.exemplo} />
+        </details>
+        <h3 class="parte">{r.outrosEstudos}</h3>
         <ul>
           {
             pesquisa.map((i) => (
               <li>
-                <h3><a href={i.url}>{i.nome}</a></h3>
-                {i.selo && <p class="aceito">{i.selo}</p>}
+                <h4><a href={i.url}>{i.nome}</a></h4>
                 <Passos passos={i.passos} />
               </li>
             ))

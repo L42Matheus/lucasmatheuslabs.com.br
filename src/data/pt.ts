@@ -16,6 +16,8 @@ export const pt: Textos = {
     projetos: 'Projetos',
     contato: 'Contato',
     verProjetos: 'Ver projetos',
+    verExemplo: 'Veja um laudo traduzido',
+    outrosEstudos: 'Outros estudos',
     sobreMim: 'Sobre mim',
     oQueFaco: 'O que eu faço',
     alemDoCodigo: 'Além do código',
@@ -55,10 +57,42 @@ export const pt: Textos = {
     intro:
       'Não sou apenas engenheiro de software. Também sou estudante, compositor e jogador nas horas vagas.',
     itens: [
-      { nome: 'Música', descricao: 'Componho minhas próprias músicas e toco violão, cavaquinho e teclado.' },
-      { nome: 'Futebol', descricao: 'Jogo bola sempre que sobra tempo.' },
-      { nome: 'Inglês', descricao: 'Gosto muito de estudar o idioma e já fiz um intercâmbio.' },
-      { nome: 'Em casa', descricao: 'Sou casado e gosto de filmes medievais.' },
+      {
+        foto: 'musica',
+        alt: 'Lucas sorri e toca violão ao lado de uma mulher de cabelos longos.',
+        nome: 'Música',
+        descricao: 'Componho minhas próprias músicas e toco violão, cavaquinho e teclado.',
+      },
+      {
+        foto: 'futebol',
+        alt: 'Lucas conduz a bola em um campo de grama.',
+        nome: 'Futebol',
+        descricao: 'Jogo bola sempre que sobra tempo.',
+      },
+      {
+        foto: 'londres',
+        alt: 'Lucas ao lado de uma cabine telefônica vermelha, com o Big Ben ao fundo.',
+        nome: 'Inglês',
+        descricao: 'Gosto muito de estudar o idioma e fiz um intercâmbio em Londres.',
+      },
+      {
+        foto: 'casamento',
+        alt: 'Lucas e a noiva, de costas um para o outro, no dia do casamento.',
+        nome: 'Em casa',
+        descricao: 'Sou casado e gosto de filmes medievais.',
+      },
+      {
+        foto: 'cachorros',
+        alt: 'Dois cachorros deitados lado a lado, um rajado e um branco.',
+        nome: 'Cachorros',
+        descricao: 'Dois companheiros que não perdem uma brincadeira.',
+      },
+      {
+        foto: 'cachorro-morcego',
+        alt: 'Cachorro branco com uma máscara preta de morcego.',
+        nome: 'O verdadeiro Bruce Wayne',
+        descricao: 'Eu não sou, mas desconfio deste aqui.',
+      },
     ],
   },
 
@@ -136,6 +170,17 @@ export const pt: Textos = {
       },
       repetir: 'Ver de novo',
     },
+  },
+
+  lgpdGuard: {
+    imagem: 'lgpd-guard',
+    alt: 'Ilustração de um relatório do LGPD Guard: duas falhas de severidade alta em um código e o merge bloqueado.',
+    nome: 'LGPD Guard',
+    selo: 'Aceito como pesquisa científica',
+    motivo: 'Dados pessoais, como CPF e senha, podem vazar pelo código e contrariar a LGPD, a lei brasileira de proteção de dados.',
+    como: 'Python, RAG e GitHub Actions. A ferramenta analisa cada pull request com regras fixas e IA, consultando os artigos da lei.',
+    resultado: 'Ela comenta no código o que encontrou e bloqueia o merge nos casos graves. Funciona com qualquer repositório.',
+    links: [{ texto: 'Código', url: gh('lgpd-guard') }],
   },
 
   quemjoga: {
@@ -259,20 +304,9 @@ export const pt: Textos = {
     },
   ],
 
-  pesquisaIntro:
-    'Além do Traduz Saúde, estes são meus estudos em engenharia de software e inteligência artificial.',
+  pesquisaIntro: 'Meus estudos em engenharia de software e inteligência artificial.',
 
   pesquisa: [
-    {
-      nome: 'LGPD Guard',
-      url: gh('lgpd-guard'),
-      selo: 'Aceito como pesquisa científica',
-      passos: [
-        { rotulo: 'O que estudo', texto: 'Como evitar que dados pessoais, como CPF e senha, vazem pelo código, contrariando a LGPD, a lei brasileira de proteção de dados.' },
-        { rotulo: 'O que fiz', texto: 'Uma ferramenta em Python que analisa cada pull request com regras fixas e IA, consultando os artigos da lei.' },
-        { rotulo: 'Resultado', texto: 'Ela comenta no código o que encontrou e bloqueia o merge nos casos graves. Funciona com qualquer repositório.' },
-      ],
-    },
     {
       nome: 'APIDrift-SDD',
       url: gh('APIDrift-SDD'),

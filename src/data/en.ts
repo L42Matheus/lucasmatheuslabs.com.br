@@ -16,6 +16,8 @@ export const en: Textos = {
     projetos: 'Projects',
     contato: 'Contact',
     verProjetos: 'See projects',
+    verExemplo: 'See a translated report',
+    outrosEstudos: 'Other studies',
     sobreMim: 'About me',
     oQueFaco: 'What I do',
     alemDoCodigo: 'Beyond code',
@@ -55,10 +57,42 @@ export const en: Textos = {
     intro:
       "I'm not only a software engineer. I'm also a student, a songwriter and a casual soccer player.",
     itens: [
-      { nome: 'Music', descricao: 'I write songs in my spare time and play the guitar, the keyboard and the cavaquinho, a small Brazilian guitar.' },
-      { nome: 'Soccer', descricao: 'I play whenever I have time to spare.' },
-      { nome: 'English', descricao: 'I really enjoy studying the language, and I have done an exchange program abroad.' },
-      { nome: 'At home', descricao: "I'm married and enjoy medieval films." },
+      {
+        foto: 'musica',
+        alt: 'Lucas smiling and playing the guitar next to a woman with long hair.',
+        nome: 'Music',
+        descricao: 'I write my own songs and play the guitar, the keyboard and the cavaquinho, a small Brazilian guitar.',
+      },
+      {
+        foto: 'futebol',
+        alt: 'Lucas running with the ball on a grass field.',
+        nome: 'Soccer',
+        descricao: 'I play whenever I have time to spare.',
+      },
+      {
+        foto: 'londres',
+        alt: 'Lucas next to a red telephone box, with Big Ben in the background.',
+        nome: 'English',
+        descricao: 'I really enjoy studying the language, and I did an exchange program in London.',
+      },
+      {
+        foto: 'casamento',
+        alt: 'Lucas and the bride standing back to back on their wedding day.',
+        nome: 'At home',
+        descricao: "I'm married and enjoy medieval films.",
+      },
+      {
+        foto: 'cachorros',
+        alt: 'Two dogs lying side by side, one brindle and one white.',
+        nome: 'Dogs',
+        descricao: 'Two companions who never miss a chance to play.',
+      },
+      {
+        foto: 'cachorro-morcego',
+        alt: 'A white dog wearing a black bat mask.',
+        nome: 'The real Bruce Wayne',
+        descricao: "It isn't me, but I have my suspicions about this one.",
+      },
     ],
   },
 
@@ -134,6 +168,17 @@ export const en: Textos = {
       },
       repetir: 'Watch again',
     },
+  },
+
+  lgpdGuard: {
+    imagem: 'lgpd-guard-en',
+    alt: 'Illustration of an LGPD Guard report: two high-severity problems in the code and the merge blocked.',
+    nome: 'LGPD Guard',
+    selo: 'Accepted as scientific research',
+    motivo: "Personal data, such as ID numbers and passwords, can leak through code and violate the LGPD, Brazil's data protection law.",
+    como: 'Python, RAG and GitHub Actions. The tool checks every pull request with fixed rules and AI, consulting the articles of the law.',
+    resultado: 'It comments on the code where it finds a problem and blocks the merge in serious cases. It works with any repository.',
+    links: [{ texto: 'Code', url: gh('lgpd-guard') }],
   },
 
   quemjoga: {
@@ -257,20 +302,9 @@ export const en: Textos = {
     },
   ],
 
-  pesquisaIntro:
-    'Besides Traduz Saúde, these are my studies in software engineering and artificial intelligence.',
+  pesquisaIntro: 'My studies in software engineering and artificial intelligence.',
 
   pesquisa: [
-    {
-      nome: 'LGPD Guard',
-      url: gh('lgpd-guard'),
-      selo: 'Accepted as scientific research',
-      passos: [
-        { rotulo: 'What I study', texto: "How to keep personal data, such as ID numbers and passwords, from leaking through code in violation of the LGPD, Brazil's data protection law." },
-        { rotulo: 'What I did', texto: 'A Python tool that checks every pull request with fixed rules and AI, consulting the articles of the law.' },
-        { rotulo: 'Result', texto: 'It comments on the code where it finds a problem and blocks the merge in serious cases. It works with any repository.' },
-      ],
-    },
     {
       nome: 'APIDrift-SDD',
       url: gh('APIDrift-SDD'),

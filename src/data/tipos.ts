@@ -18,6 +18,15 @@ export interface Caso {
   links: Link[];
 }
 
+/** Foto e legenda da parte "Além do código". */
+export interface Momento {
+  /** Nome da foto em src/assets/, sem a extensão. */
+  foto: string;
+  alt: string;
+  nome: string;
+  descricao: string;
+}
+
 /** Projeto sem tela, mostrado em uma linha. */
 export interface Projeto {
   nome: string;
@@ -56,8 +65,6 @@ export interface Passo {
 export interface Pesquisa {
   nome: string;
   url: string;
-  /** Situação em destaque, como "aceito". */
-  selo?: string;
   passos: Passo[];
 }
 
@@ -100,6 +107,8 @@ export interface Textos {
     projetos: string;
     contato: string;
     verProjetos: string;
+    verExemplo: string;
+    outrosEstudos: string;
     sobreMim: string;
     tecnologias: string;
     alemDoCodigo: string;
@@ -121,10 +130,11 @@ export interface Textos {
   perfil: { nome: string; titulo: string; resumo: string; frase: string; apresentacao: string };
   /** Trechos entre **asteriscos** aparecem em destaque. */
   sobre: string[];
-  alemDoCodigo: { intro: string; itens: { nome: string; descricao: string }[] };
+  alemDoCodigo: { intro: string; itens: Momento[] };
   introducao: Passo[];
   especialidades: { nome: string; descricao: string }[];
   projetosIntro: string;
+  lgpdGuard: Caso & { selo: string };
   traduzSaude: Caso & { selo: string; exemplo: Traducao };
   quemjoga: Caso;
   casos: Caso[];

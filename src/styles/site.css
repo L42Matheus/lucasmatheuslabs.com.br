@@ -210,6 +210,39 @@ section > h2 {
   max-width: 62ch;
   margin-top: 8px;
 }
+.mural {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(28px, 4vw, 48px) clamp(14px, 2.5vw, 32px);
+  margin-top: 32px;
+}
+.mural figure {
+  margin: 0;
+}
+.mural div {
+  overflow: hidden;
+  border-radius: 10px;
+  aspect-ratio: 3 / 4;
+}
+.mural img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease-out;
+}
+.mural figure:hover img {
+  transform: scale(1.04);
+}
+.mural figcaption {
+  display: block;
+  margin-top: 12px;
+  color: var(--suave);
+}
+.mural strong {
+  display: block;
+  color: var(--tinta);
+}
 .colunas {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -249,9 +282,6 @@ dd {
   color: var(--suave);
 }
 
-.traduz {
-  margin-bottom: clamp(56px, 8vw, 112px);
-}
 .selo {
   display: inline-block;
   margin-bottom: 16px;
@@ -260,15 +290,6 @@ dd {
   background: var(--tinta);
   color: #fff;
   font-size: 1.15rem;
-  font-weight: 700;
-}
-.aceito {
-  display: inline-block;
-  margin-top: 12px;
-  padding: 4px 12px;
-  border-radius: 6px;
-  background: var(--amarelo);
-  color: var(--tinta);
   font-weight: 700;
 }
 .caso {
@@ -467,9 +488,40 @@ figcaption {
   line-height: 1.5;
   max-width: 52ch;
 }
+.aceitos {
+  margin-block: 0 clamp(40px, 5vw, 64px);
+}
+.pesquisa .selo {
+  background: var(--amarelo);
+  color: var(--tinta);
+  font-size: 1rem;
+  padding: 5px 14px;
+}
+.exemplo {
+  border-bottom: 1px solid var(--fio);
+  margin-bottom: clamp(48px, 6vw, 80px);
+  --fio: #4a463d;
+}
+.exemplo summary {
+  grid-template-columns: minmax(0, 1fr) 24px;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+.exemplo .traducao {
+  margin: 0 0 20px;
+}
+.exemplo .lados {
+  color: var(--tinta);
+}
+.exemplo .repetir {
+  color: #fff;
+}
+.pesquisa h4 {
+  font-size: 1.35rem;
+}
 .pesquisa ul {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 40px clamp(24px, 4vw, 64px);
 }
 .pesquisa .passos {
@@ -726,6 +778,9 @@ details[open]::details-content {
 }
 
 @media (max-width: 900px) {
+  .pesquisa ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .intro,
   .sobre,
   .cabeca,
@@ -745,6 +800,9 @@ details[open]::details-content {
   }
 }
 @media (max-width: 600px) {
+  .mural {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .topo {
     flex-wrap: wrap;
     justify-content: space-between;

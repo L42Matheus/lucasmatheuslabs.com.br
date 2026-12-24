@@ -3,7 +3,8 @@ import '@fontsource-variable/schibsted-grotesk';
 import '../styles/site.css';
 import { Image } from 'astro:assets';
 import Abertura from './Abertura.astro';
-import telaGrande from '../assets/quemjoga-computador.png';
+import Caso from './Caso.astro';
+import Traducao from './Traducao.astro';
 import telaPequena from '../assets/quemjoga-celular.png';
 import { enderecos, type Textos } from '../data/tipos';
 
@@ -12,20 +13,22 @@ interface Props {
 }
 const { textos } = Astro.props;
 const {
-  comunidade,
+  casos,
   contato,
   cursos,
-  destaque,
   especialidades,
   experiencias,
   formacao,
   outroIdioma,
+  outros,
   perfil,
   pesquisa,
   pesquisaIntro,
-  projetos,
+  projetosIntro,
+  quemjoga,
   rotulos: r,
   sobre,
+  traduzSaude,
 } = textos;
 
 const url = new URL(textos.caminho, Astro.site);
@@ -40,7 +43,7 @@ const imagem = new URL(textos.imagem, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{perfil.titulo}</title>
     <meta name="description" content={perfil.resumo} />
-    <meta name="theme-color" content="#2346d8" />
+    <meta name="theme-color" content="#ffcf1a" />
     <link rel="canonical" href={url} />
     <link rel="alternate" hreflang={textos.idioma} href={url} />
     <link rel="alternate" hreflang={outroIdioma.idioma} href={urlOutro} />
@@ -78,6 +81,23 @@ const imagem = new URL(textos.imagem, Astro.site);
 
       <section id="curriculo" class="curriculo">
         <h2>{r.curriculo}</h2>
+        <h3 class="parte">{r.formacao}</h3>
+        <div class="formacao">
+          {
+            formacao.map((f) => (
+              <details>
+                <summary>
+                  <span class="quando">{f.periodo}</span>
+                  <span class="curso">
+                    <strong>{f.curso}</strong>
+                    {f.instituicao}
+                  </span>
+                </summary>
+                <p>{f.explicacao}</p>
+              </details>
+            ))
+          }
+        </div>
         <h3 class="parte">{r.experiencia}</h3>
         <ol>
           {
@@ -93,20 +113,6 @@ const imagem = new URL(textos.imagem, Astro.site);
             ))
           }
         </ol>
-        <h3 class="parte">{r.formacao}</h3>
-        <ul class="formacao">
-          {
-            formacao.map((f) => (
-              <li>
-                <p class="quando">{f.periodo}</p>
-                <div>
-                  <h4>{f.curso}</h4>
-                  <p>{f.instituicao}</p>
-                </div>
-              </li>
-            ))
-          }
-        </ul>
       </section>
 
       <section id="cursos" class="cursos">
@@ -115,35 +121,37 @@ const imagem = new URL(textos.imagem, Astro.site);
       </section>
 
       <section id="projetos" class="projetos">
-        <h2>{r.projetosTitulo}</h2>
-        <article class="destaque">
-          <div class="telas">
-            <Image
-              src={telaGrande}
-              alt={r.telaComputador}
-              widths={[640, 1100, 1600]}
-              sizes="(max-width: 900px) 92vw, 760px"
-            />
-            <Image
-              src={telaPequena}
-              alt={r.telaCelular}
-              widths={[240, 480]}
-              sizes="200px"
-            />
-          </div>
-          <div>
-            <h3>{destaque.nome}</h3>
-            <p>{destaque.descricao}</p>
-            <p class="tec">{destaque.tecnologias.join(', ')}</p>
-            <p class="links">
-              {destaque.links.map((l) => <a href={l.url}>{l.texto}</a>)}
-            </p>
-          </div>
-        </article>
+        <div class="cabeca">
+          <h2>{r.projetosTitulo}</h2>
+          <p>{projetosIntro}</p>
+        </div>
+
+        <div class="traduz">
+          <Caso caso={traduzSaude} rotulos={r}>
+            <p class="selo" slot="selo">{traduzSaude.selo}</p>
+          </Caso>
+          <Traducao textos={traduzSaude.exemplo} />
+        </div>
+
+        <Caso caso={quemjoga} rotulos={r}>
+          <Image
+            class="celular"
+            src={telaPequena}
+            alt={r.telaCelular}
+            widths={[240, 480]}
+            sizes="200px"
+          />
+        </Caso>
+
+        <div class="casos">
+          {casos.map((c) => <Caso caso={c} rotulos={r} />)}
+        </div>
+
+        <h3 class="parte">{r.outros}</h3>
         {
-          projetos.map((p) => (
+          outros.map((p) => (
             <article class="linha">
-              <h3>{p.nome}</h3>
+              <h4>{p.nome}</h4>
               <p>{p.descricao}</p>
               <div>
                 <p class="tec">{p.tecnologias.join(', ')}</p>
@@ -168,20 +176,6 @@ const imagem = new URL(textos.imagem, Astro.site);
         <ul>
           {
             pesquisa.map((i) => (
-              <li>
-                <h3><a href={i.url}>{i.nome}</a></h3>
-                <p>{i.descricao}</p>
-              </li>
-            ))
-          }
-        </ul>
-      </section>
-
-      <section class="comunidade">
-        <h2>{r.comunidade}</h2>
-        <ul>
-          {
-            comunidade.map((i) => (
               <li>
                 <h3><a href={i.url}>{i.nome}</a></h3>
                 <p>{i.descricao}</p>

@@ -21,11 +21,14 @@ export const en: Textos = {
     experiencia: 'Experience',
     formacao: 'Education',
     cursosTitulo: 'Courses and certifications',
-    projetosTitulo: 'Featured projects',
+    projetosTitulo: 'Projects',
     pesquisa: 'Research',
-    comunidade: 'Community projects',
-    foto: 'Lucas Matheus smiling, in a suit and blue tie, with a laptop',
-    telaComputador: 'QuemJoga home page on a computer',
+    outros: 'Other projects',
+    motivo: 'Why',
+    como: 'How',
+    resultado: 'Result',
+    tela: '{nome} screen',
+    foto: 'Photo of Lucas Matheus',
     telaCelular: 'QuemJoga home page on a phone',
   },
 
@@ -33,18 +36,18 @@ export const en: Textos = {
     nome: 'Lucas Matheus',
     titulo: 'Lucas Matheus, software engineer',
     resumo:
-      'Software engineer. Java back ends, financial systems and research on AI for software development.',
+      'Software engineer. Java back ends, financial systems and applied artificial intelligence.',
     // O morcego é desenhado logo depois da última palavra.
     frase: "I'm not Bruce Wayne, but I do like building good tools.",
     apresentacao:
-      "I work at PicPay, I'm doing a master's at IFPB and, in my free time, I build apps for problems I see up close: the weekly pickup game, the barbershop's bookings, the medical report nobody understands.",
+      "I'm doing a master's at IFPB and, in my free time, I build apps for problems I see up close: the weekly pickup game, the barbershop's bookings, the medical report nobody understands.",
   },
 
   sobre: [
-    "I'm a software engineer and have worked in development since 2021. I started out in IT in 2019, doing support at Unifacisa in Campina Grande, Brazil. After that I worked at Zup, CI&T, Valtech and Midway, and I'm now at PicPay, a Brazilian digital bank.",
+    "I'm a software engineer and have worked in development since 2021. I started out in IT in 2019, doing support at Unifacisa in Campina Grande, Brazil. After that I worked at Zup, Valtech, Midway and PicPay.",
     "My foundation is the back end: Java, Spring Boot, AWS, microservices and messaging. I've also built iOS apps with Swift and worked with Adobe Experience Manager.",
-    "In my master's in Information Technology at IFPB, a federal institute in Paraíba, Brazil, I research AI and language models in software development. I want to understand where AI really helps build and maintain systems, and where it needs checking.",
-    'Outside work, I turn ideas into products. Some came out of my master\'s courses, others from the community around me: barbershops, theater groups and church gatherings.',
+    "I'm doing a master's in Information Technology at IFPB, a federal institute in Paraíba, Brazil, and some of my projects started there.",
+    'In my free time, I turn ideas into products for the community around me: barbershops, theater groups and church gatherings.',
   ],
 
   especialidades: [
@@ -69,66 +72,176 @@ export const en: Textos = {
     { nome: 'Languages', descricao: 'Native Portuguese and B2 English.' },
   ],
 
-  // O destaque aparece com as imagens de src/assets/quemjoga-*.png.
-  destaque: {
+  projetosIntro:
+    'The problem behind each one, the technologies I used and what came out of it.',
+
+  traduzSaude: {
+    imagem: 'traduz-saude',
+    nome: 'Traduz Saúde',
+    selo: 'Accepted as scientific research',
+    motivo:
+      'Medical reports and prescriptions use terms many people do not understand, right when they are worried about their own health.',
+    como: 'Python, FastAPI, React and Claude. The system reads PDFs, images or text and removes personal data.',
+    resultado:
+      'Patients get a summary, a detailed explanation and a glossary in plain Portuguese. The project was accepted as scientific research. It does not replace a medical appointment.',
+    links: [
+      { texto: 'Open the app', url: enderecos.traduzSaude },
+      { texto: 'Code', url: gh('tradutor-de-laudos') },
+    ],
+    exemplo: {
+      aviso: 'Illustrative example with made-up data. The app works in Portuguese.',
+      tituloLaudo: 'What the report says',
+      tituloSimples: 'What the patient reads',
+      laudo: [
+        'Patient: [Maria Exemplo da Silva]',
+        'Taxpayer ID: [000.000.000-00]',
+        '{Hemoglobin}: 10.2 g/dL (ref. 12.0 to 16.0)',
+        '{MCV}: 72 fL (ref. 80 to 100)',
+        '{Leukocytes}: 7,200/mm³ (ref. 4,000 to 11,000)',
+        'Conclusion: {microcytic}, {hypochromic} anemia.',
+      ],
+      simples: [
+        'Your test shows anemia: your blood has less hemoglobin than expected.',
+        'Your red blood cells are smaller and paler than normal.',
+        'Your defense cells are within the reference range.',
+        'Take the result to your doctor, who can look into the cause.',
+      ],
+      dica: 'Tap a highlighted term in the report to see what it means.',
+      glossario: {
+        Hemoglobin: 'the blood protein that carries oxygen around the body.',
+        MCV: 'the average size of red blood cells.',
+        Leukocytes: 'cells that defend the body against infection.',
+        microcytic: 'with red blood cells smaller than normal.',
+        hypochromic: 'with red blood cells paler than normal.',
+      },
+      repetir: 'Watch again',
+    },
+  },
+
+  quemjoga: {
+    imagem: 'quemjoga-computador',
     nome: 'QuemJoga',
-    descricao:
-      'Organizes pickup soccer, volleyball and basketball games. The group confirms who is playing, sets up the teams and tracks payments in one place.',
-    tecnologias: ['Python', 'FastAPI', 'React', 'PostgreSQL'],
+    motivo:
+      'Every pickup game takes the same work: finding out who is coming, splitting the teams and collecting the money.',
+    como: 'Python, FastAPI, React and PostgreSQL.',
+    resultado:
+      "A live app for soccer, volleyball and basketball, with attendance, teams, payments, live scores and each player's history.",
     links: [
       { texto: 'Visit site', url: enderecos.quemjoga },
       { texto: 'Code', url: gh('futebol') },
     ],
   },
 
-  projetos: [
+  casos: [
     {
-      nome: 'Traduz Saúde',
-      descricao:
-        'Turns medical reports and prescriptions into language patients understand. It accepts PDFs, images or text, removes personal data and returns a summary, a detailed explanation and a glossary. It does not replace a medical appointment.',
-      tecnologias: ['Python', 'Computer vision', 'Claude'],
-      links: [{ texto: 'Code', url: gh('tradutor-de-laudos') }],
+      imagem: 'teatro',
+      nome: 'Teatro EAC',
+      motivo:
+        'The plays for a Christian youth gathering in Campina Grande were in PDF files, and each actor has to find their own lines.',
+      como: 'HTML, CSS and JavaScript, with no framework.',
+      resultado:
+        'Four plays online, organized by scene and character, with a rehearsal area.',
+      links: [
+        { texto: 'Visit site', url: enderecos.teatro },
+        { texto: 'Code', url: gh('Teatro-Estou-a-caminho-') },
+      ],
     },
+    {
+      imagem: 'cardapio-teatro',
+      nome: 'Cardápio, Teatro e Diversão SA',
+      motivo:
+        'The same gathering needed to sell roses, badges and prank deliveries, and get each order to the right person.',
+      como: "Node.js, PostgreSQL and Pix, Brazil's instant payment system, through Efí.",
+      resultado:
+        'A live store with Pix payments, order lookup by ticket and deliveries split among teams.',
+      links: [
+        { texto: 'Visit site', url: enderecos.cardapio },
+        { texto: 'Code', url: gh('cardapio-teatro-diversao-sa') },
+      ],
+    },
+    {
+      imagem: 'barbearia-do-ze',
+      nome: 'Barbearia do Zé',
+      motivo:
+        'Two barbers share the shop, but each has their own schedule and their own clients.',
+      como: 'Node.js, Express and SQLite.',
+      resultado:
+        'Clients pick a barber and book in four steps. Each barber sees only their own dashboard.',
+      links: [
+        { texto: 'Visit site', url: enderecos.barbeariaDoZe },
+        { texto: 'Code', url: gh('barbearia-do-z-') },
+      ],
+    },
+    {
+      imagem: 'naque-barber',
+      nome: 'Naque Barber',
+      motivo:
+        'Booking a haircut without trading messages or waiting in line.',
+      como: 'Node.js, Express and SQLite.',
+      resultado:
+        "Online booking, a dashboard for reordering the queue by dragging cards, and each client's visit history.",
+      links: [
+        { texto: 'Visit site', url: enderecos.naqueBarber },
+        { texto: 'Code', url: gh('Naque-Barber') },
+      ],
+    },
+    {
+      imagem: 'sementinhas-da-fe',
+      nome: 'Sementinhas da Fé',
+      motivo:
+        'Telling children Bible stories in a way they can play, not just listen to.',
+      como: 'JavaScript and Node.js, as an installable web app (PWA).',
+      resultado:
+        'Ten stories across four worlds, with 40 playable scenes, prayers and narrated activities.',
+      links: [
+        { texto: 'Visit site', url: enderecos.sementinhas },
+        { texto: 'Code', url: gh('Projeto---sementinha-da-F-') },
+      ],
+    },
+  ],
+
+  outros: [
     {
       nome: 'LGPD Guard',
       descricao:
-        "Scans pull requests for exposed personal data and violations of the LGPD, Brazil's data protection law. It combines static rules with a language model that consults the law, comments on the pull request and blocks the merge in serious cases.",
+        "Scans pull requests for exposed personal data and violations of the LGPD, Brazil's data protection law, comments on the code and blocks the merge in serious cases.",
       tecnologias: ['Python', 'RAG', 'GitHub Actions'],
       links: [{ texto: 'Code', url: gh('lgpd-guard') }],
     },
     {
       nome: 'GeoAjuda PB',
       descricao:
-        'A collaborative map for locating people affected by heavy rain and floods in Paraíba, Brazil. Each report gets a reliability score, based on criteria such as location, photos and nearby reports. It is a prototype.',
+        'A collaborative map for locating people affected by floods in Paraíba, Brazil, with a reliability score for each report. It is a prototype.',
       tecnologias: ['Java 17', 'Spring Boot', 'React', 'PostGIS'],
       links: [{ texto: 'Code', url: gh('geoajuda') }],
     },
     {
       nome: 'Português por Lógica',
       descricao:
-        'Teaches Portuguese grammar as reasoning, with a focus on questions from Brazilian civil service exams. The app shows the path to the answer, not just the answer.',
+        'Teaches Portuguese grammar as reasoning, with a focus on Brazilian civil service exams. It shows the path to the answer, not just the answer.',
       tecnologias: ['Python', 'Streamlit', 'SQLite'],
       links: [{ texto: 'Code', url: gh('PORTUGU-S-POR-L-GICA') }],
     },
     {
-      nome: 'Sementinhas da Fé',
+      nome: 'Mapa 3D do Convento',
       descricao:
-        'A web app for families, with ten adapted Bible stories, missions, prayers and narrated activities.',
-      tecnologias: ['JavaScript', 'Node.js', 'PWA'],
-      links: [{ texto: 'Code', url: gh('Projeto---sementinha-da-F-') }],
+        'A 3D map for planning event decorations, with photos and videos at each spot.',
+      tecnologias: ['JavaScript', 'Node.js'],
+      links: [{ texto: 'Code', url: gh('mapa-eac') }],
+    },
+    {
+      nome: 'Paraliturgia',
+      descricao:
+        'Sign-ups for a yearly retreat, with an admin dashboard.',
+      tecnologias: ['Node.js', 'SQLite'],
+      links: [{ texto: 'Code', url: gh('paraliturgia') }],
     },
   ],
 
   pesquisaIntro:
-    'Prototypes and experiments tied to my research on AI and software engineering. This is exploratory work in progress.',
+    'Studies and prototypes in software engineering and public health.',
 
   pesquisa: [
-    {
-      nome: 'AI-CogWalk',
-      descricao:
-        'Uses a language model to anticipate where novice users will struggle in web interfaces, with human review of every alert.',
-      url: gh('ai-cogwalk'),
-    },
     {
       nome: 'APIDrift-SDD',
       descricao:
@@ -147,50 +260,10 @@ export const en: Textos = {
       url: gh('evopolicy-sdd'),
     },
     {
-      nome: 'Complexity of AI-generated code',
-      descricao:
-        'Compares the complexity of solutions generated with a standard prompt and with a minimalist one.',
-      url: gh('llm-code-complexity'),
-    },
-    {
       nome: 'Access to public clinics in Campina Grande',
       descricao:
-        'Identifies areas more than 2 km from a primary care clinic and simulates where a new one would reach the most residents.',
+        'Estimated that 9,868 residents live more than 2 km from a clinic. With three new simulated clinics, that would drop to 7,359.',
       url: gh('colab-ubs'),
-    },
-  ],
-
-  comunidade: [
-    {
-      nome: 'Naque Barber',
-      descricao: 'Online booking with a dashboard for the barber.',
-      url: gh('Naque-Barber'),
-    },
-    {
-      nome: 'Barbearia do Zé',
-      descricao: 'Online booking with a dashboard for the barber.',
-      url: gh('barbearia-do-z-'),
-    },
-    {
-      nome: 'Mercado do Evento',
-      descricao: "Orders paid through Pix, Brazil's instant payment system, with delivery tracking.",
-      url: gh('cardapio-teatro-diversao-sa'),
-    },
-    {
-      nome: 'Teatro EAC',
-      descricao:
-        'Plays, characters and lines for Encontro de Adolescentes com Cristo, a Christian youth gathering in Campina Grande.',
-      url: gh('Teatro-Estou-a-caminho-'),
-    },
-    {
-      nome: 'Mapa 3D do Convento',
-      descricao: 'A 3D map for planning event decorations, with photos and videos at each spot.',
-      url: gh('mapa-eac'),
-    },
-    {
-      nome: 'Paraliturgia',
-      descricao: 'Sign-ups for a yearly retreat, with an admin dashboard.',
-      url: gh('paraliturgia'),
     },
   ],
 
@@ -198,9 +271,9 @@ export const en: Textos = {
     {
       empresa: 'PicPay',
       cargo: 'Software Engineer',
-      periodo: '2026 – present',
+      periodo: '2026',
       modelo: 'Remote',
-      detalhes: ['Building and improving solutions at a digital bank.'],
+      detalhes: ['Built and improved solutions at a Brazilian digital bank.'],
     },
     {
       empresa: 'Midway',
@@ -226,13 +299,6 @@ export const en: Textos = {
       ],
     },
     {
-      empresa: 'CI&T',
-      cargo: 'iOS Developer',
-      periodo: '2022',
-      modelo: 'Remote',
-      detalhes: ['Joined through the bootcamp program. iOS apps with Swift, Scrum and GitFlow.'],
-    },
-    {
       empresa: 'Zup Innovation',
       cargo: 'Junior Back-end Developer',
       periodo: '2021 – 2022',
@@ -253,28 +319,38 @@ export const en: Textos = {
   formacao: [
     {
       curso: "Master's in Information Technology (in progress)",
-      instituicao: 'IFPB',
+      instituicao: 'IFPB, Campina Grande, Brazil',
       periodo: '2026 – 2027',
+      explicacao:
+        'The PPGTI program at the Federal Institute of Paraíba. My focus is software engineering: microservices, process automation and quality in distributed systems.',
     },
     {
       curso: 'Postgraduate program in Teaching for Vocational and Technological Education',
-      instituicao: 'IFPB',
+      instituicao: 'IFPB, Campina Grande, Brazil',
       periodo: '2025 – 2026',
+      explicacao:
+        'The DocentEPT program, on teaching methods and practice. I took it to teach technical content more clearly and help train new people in the field.',
     },
     {
-      curso: 'Extension course in Digital Transformation Technologies, 220 hours',
-      instituicao: 'Unisinos and Dell',
+      curso: 'Extension course in Digital Transformation Technologies',
+      instituicao: 'Unisinos and Dell, remote',
       periodo: '2024',
+      explicacao:
+        'Nine months and 220 hours of training for consulting on digital service platforms, with projects in cybersecurity, data and applications, and multicloud infrastructure.',
     },
     {
       curso: 'Technology degree in Systems Analysis and Development',
-      instituicao: 'Unicesumar',
+      instituicao: 'Unicesumar, Campina Grande, Brazil',
       periodo: '2021 – 2024',
+      explicacao:
+        'My undergraduate degree, where I went deeper into programming, algorithms, data structures and object-oriented development.',
     },
     {
       curso: 'Technical diploma in Electrical and Electronic Systems',
-      instituicao: 'SENAI PB',
+      instituicao: 'SENAI PB, Campina Grande, Brazil',
       periodo: '2015 – 2017',
+      explicacao:
+        'Taken at Escola Stenio Lopes, with a grounding in electronics and automation that broadened my understanding of the basics of programming.',
     },
   ],
 

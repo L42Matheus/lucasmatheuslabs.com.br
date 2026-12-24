@@ -21,11 +21,14 @@ export const pt: Textos = {
     experiencia: 'Experiência',
     formacao: 'Formação',
     cursosTitulo: 'Cursos e certificações',
-    projetosTitulo: 'Projetos em destaque',
+    projetosTitulo: 'Projetos',
     pesquisa: 'Pesquisa',
-    comunidade: 'Projetos para a comunidade',
-    foto: 'Lucas Matheus sorrindo, de terno e gravata azul, com um notebook no colo',
-    telaComputador: 'Página inicial do QuemJoga no computador',
+    outros: 'Outros projetos',
+    motivo: 'Motivo',
+    como: 'Como fiz',
+    resultado: 'Resultado',
+    tela: 'Tela do {nome}',
+    foto: 'Foto de Lucas Matheus',
     telaCelular: 'Página inicial do QuemJoga no celular',
   },
 
@@ -33,18 +36,18 @@ export const pt: Textos = {
     nome: 'Lucas Matheus',
     titulo: 'Lucas Matheus, engenheiro de software',
     resumo:
-      'Engenheiro de software. Back-end em Java, sistemas financeiros e pesquisa em IA aplicada ao desenvolvimento.',
+      'Engenheiro de software. Back-end em Java, sistemas financeiros e inteligência artificial aplicada.',
     // O morcego é desenhado logo depois da última palavra.
     frase: 'Não sou Bruce Wayne, mas gosto de construir boas ferramentas.',
     apresentacao:
-      'Trabalho no PicPay, faço mestrado no IFPB e, no tempo livre, crio aplicativos para problemas que vejo de perto: o racha da semana, a agenda da barbearia, o laudo médico que ninguém entende.',
+      'Faço mestrado no IFPB e, no tempo livre, crio aplicativos para problemas que vejo de perto: o racha da semana, a agenda da barbearia, o laudo médico que ninguém entende.',
   },
 
   sobre: [
-    'Sou engenheiro de software e trabalho com desenvolvimento desde 2021. Comecei na área de TI em 2019, no suporte da Unifacisa, em Campina Grande. Depois passei por Zup, CI&T, Valtech e Midway, e hoje estou no PicPay.',
+    'Sou engenheiro de software e trabalho com desenvolvimento desde 2021. Comecei na área de TI em 2019, no suporte da Unifacisa, em Campina Grande. Depois passei por Zup, Valtech, Midway e PicPay.',
     'Minha base é o back-end: Java, Spring Boot, AWS, microsserviços e mensageria. Também já desenvolvi para iOS com Swift e para Adobe Experience Manager.',
-    'No mestrado em Tecnologia da Informação do IFPB, pesquiso IA e modelos de linguagem no desenvolvimento de software. Quero entender onde a IA ajuda de verdade a construir e manter sistemas, e onde ela precisa de verificação.',
-    'Fora do trabalho, transformo ideias em produtos. Alguns nasceram de disciplinas do mestrado, outros da comunidade em volta: barbearias, grupos de teatro e encontros da igreja.',
+    'Faço mestrado em Tecnologia da Informação no IFPB, e parte dos meus projetos nasceu lá.',
+    'No tempo livre, transformo ideias em produtos para a comunidade em volta: barbearias, grupos de teatro e encontros da igreja.',
   ],
 
   especialidades: [
@@ -71,64 +74,175 @@ export const pt: Textos = {
 
   // O destaque aparece com as imagens de src/assets/quemjoga-*.png.
 
-  destaque: {
+  projetosIntro:
+    'O problema que motivou cada um, as tecnologias que usei e o que ficou pronto.',
+
+  traduzSaude: {
+    imagem: 'traduz-saude',
+    nome: 'Traduz Saúde',
+    selo: 'Aceito como pesquisa científica',
+    motivo:
+      'Laudos e receitas médicas usam termos que muita gente não entende, justo quando a pessoa está preocupada com a própria saúde.',
+    como: 'Python, FastAPI, React e Claude. O sistema lê PDF, imagem ou texto e remove os dados pessoais.',
+    resultado:
+      'O paciente recebe um resumo, uma explicação detalhada e um glossário. O projeto foi aceito como pesquisa científica. Não substitui a consulta médica.',
+    links: [
+      { texto: 'Abrir o app', url: enderecos.traduzSaude },
+      { texto: 'Código', url: gh('tradutor-de-laudos') },
+    ],
+    exemplo: {
+      aviso: 'Exemplo ilustrativo, com dados fictícios.',
+      tituloLaudo: 'O que está no laudo',
+      tituloSimples: 'O que o paciente lê',
+      laudo: [
+        'Paciente: [Maria Exemplo da Silva]',
+        'CPF: [000.000.000-00]',
+        '{Hemoglobina}: 10,2 g/dL (ref. 12,0 a 16,0)',
+        '{VCM}: 72 fL (ref. 80 a 100)',
+        '{Leucócitos}: 7.200/mm³ (ref. 4.000 a 11.000)',
+        'Conclusão: anemia {microcítica} e {hipocrômica}.',
+      ],
+      simples: [
+        'Seu exame mostra anemia: o sangue está com menos hemoglobina do que o esperado.',
+        'Os glóbulos vermelhos estão menores e mais claros que o normal.',
+        'As células de defesa estão dentro da faixa de referência.',
+        'Leve o resultado ao seu médico, que pode investigar a causa.',
+      ],
+      dica: 'Toque em um termo destacado no laudo para ver o significado.',
+      glossario: {
+        Hemoglobina: 'proteína do sangue que leva o oxigênio para o corpo.',
+        VCM: 'tamanho médio dos glóbulos vermelhos.',
+        Leucócitos: 'células que defendem o corpo contra infecções.',
+        microcítica: 'com glóbulos vermelhos menores que o normal.',
+        hipocrômica: 'com glóbulos vermelhos mais claros que o normal.',
+      },
+      repetir: 'Ver de novo',
+    },
+  },
+
+  quemjoga: {
+    imagem: 'quemjoga-computador',
     nome: 'QuemJoga',
-    descricao:
-      'Organiza rachas de futebol, vôlei e basquete. O grupo confirma presença, monta os times e controla os pagamentos em um só lugar.',
-    tecnologias: ['Python', 'FastAPI', 'React', 'PostgreSQL'],
+    motivo:
+      'Todo racha tem o mesmo trabalho: saber quem vai, dividir os times e cobrar o pagamento de cada um.',
+    como: 'Python, FastAPI, React e PostgreSQL.',
+    resultado:
+      'Um app no ar para futebol, vôlei e basquete, com confirmação de presença, times, pagamentos, placar ao vivo e o histórico de cada atleta.',
     links: [
       { texto: 'Acessar', url: enderecos.quemjoga },
       { texto: 'Código', url: gh('futebol') },
     ],
   },
 
-  projetos: [
+  casos: [
     {
-      nome: 'Traduz Saúde',
-      descricao:
-        'Traduz laudos e receitas médicas para uma linguagem que o paciente entende. Aceita PDF, imagem ou texto, remove dados pessoais e devolve resumo, explicação detalhada e glossário. Não substitui a consulta médica.',
-      tecnologias: ['Python', 'Visão computacional', 'Claude'],
-      links: [{ texto: 'Código', url: gh('tradutor-de-laudos') }],
+      imagem: 'teatro',
+      nome: 'Teatro EAC',
+      motivo:
+        'As peças do Encontro de Adolescentes com Cristo, em Campina Grande, estavam em PDF, e cada ator precisa achar as próprias falas.',
+      como: 'HTML, CSS e JavaScript, sem framework.',
+      resultado:
+        'Quatro peças no ar, organizadas por cena e personagem, com uma área para ensaiar.',
+      links: [
+        { texto: 'Acessar', url: enderecos.teatro },
+        { texto: 'Código', url: gh('Teatro-Estou-a-caminho-') },
+      ],
     },
+    {
+      imagem: 'cardapio-teatro',
+      nome: 'Cardápio, Teatro e Diversão SA',
+      motivo:
+        'No mesmo encontro, era preciso vender rosas, botons e trotes e entregar cada pedido à pessoa certa.',
+      como: 'Node.js, PostgreSQL e Pix integrado pela Efí.',
+      resultado:
+        'Loja no ar com pagamento por Pix, consulta do pedido por ticket e entregas divididas entre as equipes.',
+      links: [
+        { texto: 'Acessar', url: enderecos.cardapio },
+        { texto: 'Código', url: gh('cardapio-teatro-diversao-sa') },
+      ],
+    },
+    {
+      imagem: 'barbearia-do-ze',
+      nome: 'Barbearia do Zé',
+      motivo:
+        'Dois barbeiros dividem a casa, mas cada um tem a própria agenda e os próprios clientes.',
+      como: 'Node.js, Express e SQLite.',
+      resultado:
+        'O cliente escolhe o barbeiro e agenda em quatro passos. Cada barbeiro vê só o próprio painel.',
+      links: [
+        { texto: 'Acessar', url: enderecos.barbeariaDoZe },
+        { texto: 'Código', url: gh('barbearia-do-z-') },
+      ],
+    },
+    {
+      imagem: 'naque-barber',
+      nome: 'Naque Barber',
+      motivo:
+        'Marcar horário sem depender de mensagem nem esperar na fila.',
+      como: 'Node.js, Express e SQLite.',
+      resultado:
+        'Agendamento online, painel para reorganizar a fila arrastando os cartões e histórico de visitas por cliente.',
+      links: [
+        { texto: 'Acessar', url: enderecos.naqueBarber },
+        { texto: 'Código', url: gh('Naque-Barber') },
+      ],
+    },
+    {
+      imagem: 'sementinhas-da-fe',
+      nome: 'Sementinhas da Fé',
+      motivo:
+        'Contar histórias bíblicas às crianças de um jeito que elas possam jogar, e não só ouvir.',
+      como: 'JavaScript e Node.js, como aplicativo web instalável (PWA).',
+      resultado:
+        'Dez histórias em quatro mundos, com 40 cenas jogáveis, orações e atividades narradas.',
+      links: [
+        { texto: 'Acessar', url: enderecos.sementinhas },
+        { texto: 'Código', url: gh('Projeto---sementinha-da-F-') },
+      ],
+    },
+  ],
+
+  outros: [
     {
       nome: 'LGPD Guard',
       descricao:
-        'Analisa pull requests em busca de dados pessoais expostos e violações da LGPD. Combina regras estáticas com um modelo de linguagem que consulta a lei, comenta no pull request e bloqueia o merge nos casos graves.',
+        'Analisa pull requests em busca de dados pessoais expostos e violações da LGPD, comenta no código e bloqueia o merge nos casos graves.',
       tecnologias: ['Python', 'RAG', 'GitHub Actions'],
       links: [{ texto: 'Código', url: gh('lgpd-guard') }],
     },
     {
       nome: 'GeoAjuda PB',
       descricao:
-        'Mapa colaborativo para localizar pessoas afetadas por chuvas e enchentes na Paraíba. Cada relato recebe um índice de confiabilidade, calculado com critérios como localização, fotos e relatos próximos. É um protótipo.',
+        'Mapa colaborativo para localizar pessoas afetadas por enchentes na Paraíba, com um índice de confiabilidade para cada relato. É um protótipo.',
       tecnologias: ['Java 17', 'Spring Boot', 'React', 'PostGIS'],
       links: [{ texto: 'Código', url: gh('geoajuda') }],
     },
     {
       nome: 'Português por Lógica',
       descricao:
-        'Ensina gramática como raciocínio, com foco em questões de concurso. O aplicativo mostra o caminho até a resposta, e não só a resposta.',
+        'Ensina gramática como raciocínio, com foco em questões de concurso. Mostra o caminho até a resposta, e não só a resposta.',
       tecnologias: ['Python', 'Streamlit', 'SQLite'],
       links: [{ texto: 'Código', url: gh('PORTUGU-S-POR-L-GICA') }],
     },
     {
-      nome: 'Sementinhas da Fé',
+      nome: 'Mapa 3D do Convento',
       descricao:
-        'Aplicativo web para famílias, com dez histórias bíblicas adaptadas, missões, orações e atividades narradas.',
-      tecnologias: ['JavaScript', 'Node.js', 'PWA'],
-      links: [{ texto: 'Código', url: gh('Projeto---sementinha-da-F-') }],
+        'Planejamento da ornamentação de um evento, com fotos e vídeos em cada ponto.',
+      tecnologias: ['JavaScript', 'Node.js'],
+      links: [{ texto: 'Código', url: gh('mapa-eac') }],
+    },
+    {
+      nome: 'Paraliturgia',
+      descricao:
+        'Inscrições para um retiro anual, com painel administrativo.',
+      tecnologias: ['Node.js', 'SQLite'],
+      links: [{ texto: 'Código', url: gh('paraliturgia') }],
     },
   ],
 
-  pesquisaIntro: 'Protótipos e experimentos ligados à minha pesquisa em IA e engenharia de software. São trabalhos exploratórios, em andamento.',
+  pesquisaIntro: 'Estudos e protótipos em engenharia de software e saúde pública.',
 
   pesquisa: [
-    {
-      nome: 'AI-CogWalk',
-      descricao:
-        'Usa um modelo de linguagem para antecipar dificuldades de usuários iniciantes em interfaces web, com revisão humana de cada alerta.',
-      url: gh('ai-cogwalk'),
-    },
     {
       nome: 'APIDrift-SDD',
       descricao:
@@ -148,50 +262,10 @@ export const pt: Textos = {
       url: gh('evopolicy-sdd'),
     },
     {
-      nome: 'Complexidade de código gerado por IA',
-      descricao:
-        'Compara a complexidade das soluções geradas com um prompt padrão e com um prompt minimalista.',
-      url: gh('llm-code-complexity'),
-    },
-    {
       nome: 'Acesso às UBS de Campina Grande',
       descricao:
-        'Identifica setores a mais de 2 km de uma unidade de saúde e simula onde uma nova unidade alcançaria mais moradores.',
+        'Estimou que 9.868 moradores vivem a mais de 2 km de uma unidade de saúde. Com três novas unidades simuladas, o total cairia para 7.359.',
       url: gh('colab-ubs'),
-    },
-  ],
-
-  comunidade: [
-    {
-      nome: 'Naque Barber',
-      descricao: 'Agendamento online com painel para o barbeiro.',
-      url: gh('Naque-Barber'),
-    },
-    {
-      nome: 'Barbearia do Zé',
-      descricao: 'Agendamento online com painel para o barbeiro.',
-      url: gh('barbearia-do-z-'),
-    },
-    {
-      nome: 'Mercado do Evento',
-      descricao: 'Pedidos com pagamento por Pix e acompanhamento da entrega.',
-      url: gh('cardapio-teatro-diversao-sa'),
-    },
-    {
-      nome: 'Teatro EAC',
-      descricao:
-        'Peças, personagens e falas do Encontro de Adolescentes com Cristo, em Campina Grande.',
-      url: gh('Teatro-Estou-a-caminho-'),
-    },
-    {
-      nome: 'Mapa 3D do Convento',
-      descricao: 'Planejamento da ornamentação de um evento, com fotos e vídeos em cada ponto.',
-      url: gh('mapa-eac'),
-    },
-    {
-      nome: 'Paraliturgia',
-      descricao: 'Inscrições para um retiro anual, com painel administrativo.',
-      url: gh('paraliturgia'),
     },
   ],
 
@@ -199,7 +273,7 @@ export const pt: Textos = {
     {
       empresa: 'PicPay',
       cargo: 'Software Engineer',
-      periodo: '2026 – atual',
+      periodo: '2026',
       modelo: 'Remoto',
       detalhes: ['Desenvolvimento e evolução de soluções em um banco digital.'],
     },
@@ -227,13 +301,6 @@ export const pt: Textos = {
       ],
     },
     {
-      empresa: 'CI&T',
-      cargo: 'Desenvolvedor iOS',
-      periodo: '2022',
-      modelo: 'Remoto',
-      detalhes: ['Entrada pelo programa de bootcamp. Aplicativos iOS com Swift, Scrum e GitFlow.'],
-    },
-    {
       empresa: 'Zup Innovation',
       cargo: 'Desenvolvedor Back-end Júnior',
       periodo: '2021 – 2022',
@@ -254,25 +321,39 @@ export const pt: Textos = {
   formacao: [
     {
       curso: 'Mestrado em Tecnologia da Informação (em andamento)',
-      instituicao: 'IFPB',
+      instituicao: 'IFPB, Campina Grande',
       periodo: '2026 – 2027',
+      explicacao:
+        'Programa PPGTI do Instituto Federal da Paraíba. Meu foco é a engenharia de software: microsserviços, automação de processos e qualidade em sistemas distribuídos.',
     },
     {
       curso: 'Pós-graduação em Docência na Educação Profissional e Tecnológica',
-      instituicao: 'IFPB',
+      instituicao: 'IFPB, Campina Grande',
       periodo: '2025 – 2026',
+      explicacao:
+        'Especialização DocentEPT, sobre metodologias de ensino e práticas pedagógicas. Busquei nela uma forma mais clara de ensinar conteúdo técnico e ajudar a formar novos profissionais da área.',
     },
     {
-      curso: 'Extensão em Digital Transformation Technologies, 220 h',
-      instituicao: 'Unisinos e Dell',
+      curso: 'Extensão em Digital Transformation Technologies',
+      instituicao: 'Unisinos e Dell, remoto',
       periodo: '2024',
+      explicacao:
+        'Nove meses e 220 horas de formação para consultoria em plataformas de serviços digitais, com projetos de cibersegurança, dados e aplicações, e infraestrutura multicloud.',
     },
     {
       curso: 'Tecnólogo em Análise e Desenvolvimento de Sistemas',
-      instituicao: 'Unicesumar',
+      instituicao: 'Unicesumar, Campina Grande',
       periodo: '2021 – 2024',
+      explicacao:
+        'Minha graduação. Nela me aprofundei em programação, algoritmos, estruturas de dados e desenvolvimento orientado a objetos.',
     },
-    { curso: 'Técnico em Eletroeletrônica', instituicao: 'SENAI PB', periodo: '2015 – 2017' },
+    {
+      curso: 'Técnico em Eletroeletrônica',
+      instituicao: 'SENAI PB, Campina Grande',
+      periodo: '2015 – 2017',
+      explicacao:
+        'Curso na Escola Stenio Lopes, com base em eletrônica e automação, que ampliou minha compreensão dos fundamentos da programação.',
+    },
   ],
 
   cursos: [

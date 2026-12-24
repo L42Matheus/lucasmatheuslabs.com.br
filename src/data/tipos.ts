@@ -5,11 +5,44 @@ export interface Link {
   url: string;
 }
 
+/** Projeto com tela: o motivo, como foi feito e o resultado. */
+export interface Caso {
+  /** Nome da imagem em src/assets/, sem a extensão. */
+  imagem: string;
+  nome: string;
+  motivo: string;
+  como: string;
+  resultado: string;
+  links: Link[];
+}
+
+/** Projeto sem tela, mostrado em uma linha. */
 export interface Projeto {
   nome: string;
   descricao: string;
   tecnologias: string[];
   links: Link[];
+}
+
+export interface Formacao {
+  curso: string;
+  instituicao: string;
+  periodo: string;
+  /** Aparece quando a pessoa clica na formação. */
+  explicacao: string;
+}
+
+/** Exemplo animado do Traduz Saúde. */
+export interface Traducao {
+  aviso: string;
+  tituloLaudo: string;
+  tituloSimples: string;
+  /** Trechos entre [colchetes] são dados pessoais e somem; entre {chaves} são termos do glossário. */
+  laudo: string[];
+  simples: string[];
+  dica: string;
+  glossario: Record<string, string>;
+  repetir: string;
 }
 
 export interface Item {
@@ -33,6 +66,12 @@ export const enderecos = {
   linkedin: 'https://www.linkedin.com/in/lucas-matheus-984736293/',
   github: 'https://github.com/L42Matheus',
   quemjoga: 'https://www.quemjogasport.com.br/',
+  traduzSaude: 'https://traduz-saude-app.up.railway.app/',
+  teatro: 'https://teatro-e-diversao-sa.up.railway.app/',
+  cardapio: 'https://cardapio-teatro-e-diversao-sa.up.railway.app/',
+  barbeariaDoZe: 'https://barbeariadoze.up.railway.app/',
+  naqueBarber: 'https://naque-barber.up.railway.app/',
+  sementinhas: 'https://sementinhas-da-fe-production.up.railway.app/',
 };
 
 export interface Textos {
@@ -57,21 +96,27 @@ export interface Textos {
     cursosTitulo: string;
     projetosTitulo: string;
     pesquisa: string;
-    comunidade: string;
+    outros: string;
+    motivo: string;
+    como: string;
+    resultado: string;
     foto: string;
-    telaComputador: string;
+    /** Texto alternativo das telas; {nome} vira o nome do projeto. */
+    tela: string;
     telaCelular: string;
   };
   perfil: { nome: string; titulo: string; resumo: string; frase: string; apresentacao: string };
   sobre: string[];
   especialidades: { nome: string; descricao: string }[];
-  destaque: Projeto;
-  projetos: Projeto[];
+  projetosIntro: string;
+  traduzSaude: Caso & { selo: string; exemplo: Traducao };
+  quemjoga: Caso;
+  casos: Caso[];
+  outros: Projeto[];
   pesquisaIntro: string;
   pesquisa: Item[];
-  comunidade: Item[];
   experiencias: Experiencia[];
-  formacao: { curso: string; instituicao: string; periodo: string }[];
+  formacao: Formacao[];
   cursos: string[];
   contato: string;
 }

@@ -77,6 +77,7 @@ export const enderecos = {
   cardapio: 'https://cardapio-teatro-e-diversao-sa.up.railway.app/',
   barbeariaDoZe: 'https://barbeariadoze.up.railway.app/',
   naqueBarber: 'https://naque-barber.up.railway.app/',
+  detetivesDoSertao: 'https://www.youtube.com/@detetivesdosertao',
   sementinhas: 'https://sementinhas-da-fe-production.up.railway.app/',
 };
 

@@ -203,6 +203,12 @@ export const pt: Textos = {
 
   outros: [
     {
+      nome: 'Pequenos Detetives do Sertão',
+      descricao: 'Meu canal no YouTube.',
+      tecnologias: ['YouTube'],
+      links: [{ texto: 'Ver o canal', url: enderecos.detetivesDoSertao }],
+    },
+    {
       nome: 'LGPD Guard',
       descricao:
         'Analisa pull requests em busca de dados pessoais expostos e violações da LGPD, comenta no código e bloqueia o merge nos casos graves.',

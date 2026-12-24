@@ -363,9 +363,9 @@ export const en: Textos = {
       periodo: '2022 – 2024',
       modelo: 'Remote',
       passos: [
-        { rotulo: 'Challenge', texto: "Improve the user experience in projects for two clients: Prudential, with Auto Service, and Infinity." },
+        { rotulo: 'Challenge', texto: "Improve the user experience in projects for two clients: Prudential, with Auto Service, and Infinite Electronics, Inc., an international project in the United States." },
         { rotulo: 'What I did', texto: 'REST APIs and back-end to front-end integration with Java, Adobe Experience Manager and Apache Sling, in contact with international clients.' },
-        { rotulo: 'Result', texto: 'Integrated APIs and a more efficient experience for users, at both Prudential and Infinity.' },
+        { rotulo: 'Result', texto: 'Integrated APIs and a more efficient experience for users, at both Prudential and Infinite Electronics.' },
       ],
     },
     {

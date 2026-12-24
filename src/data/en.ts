@@ -128,7 +128,6 @@ export const en: Textos = {
       "A live app for soccer, volleyball and basketball, with attendance, teams, payments, live scores and each player's history.",
     links: [
       { texto: 'Visit site', url: enderecos.quemjoga },
-      { texto: 'Code', url: gh('futebol') },
     ],
   },
 
@@ -244,26 +243,39 @@ export const en: Textos = {
   pesquisa: [
     {
       nome: 'APIDrift-SDD',
-      descricao:
-        'Looks for mismatches between the specification, the OpenAPI contract and the code of a Spring service.',
       url: gh('APIDrift-SDD'),
-    },
-    {
-      nome: 'EvoSpec-UX',
-      descricao:
-        'Updates software specifications based on usability evidence, with a human making the decision.',
-      url: gh('evospec-ux'),
+      passos: [
+        { rotulo: 'What I study', texto: "How to notice when an API's code stops doing what its contract promises, even with every test passing." },
+        { rotulo: 'What I did', texto: 'A four-level checker, the last one using AI, that runs on every pull request to a Spring service.' },
+        { rotulo: 'Result', texto: 'With AI, it caught all 12 mismatches in the experiment. The checks teams already tend to use caught 6.' },
+      ],
     },
     {
       nome: 'EvoPolicy-SDD',
-      descricao: 'Detects when business rules and the documents an agent relies on stop agreeing.',
       url: gh('evopolicy-sdd'),
+      passos: [
+        { rotulo: 'What I study', texto: 'What happens when business rules change and the documents an AI agent relies on fall behind.' },
+        { rotulo: 'What I did', texto: 'A checker that ties each rule to its document and blocks the change when the two disagree.' },
+        { rotulo: 'Result', texto: 'In early tests, it caught 12 of 12 mismatches. Without it, the AI got 4 of 18 decisions wrong using outdated documents.' },
+      ],
+    },
+    {
+      nome: 'EvoSpec-UX',
+      url: gh('evospec-ux'),
+      passos: [
+        { rotulo: 'What I study', texto: 'How to turn real usability problems into software requirements, with a person deciding on every change.' },
+        { rotulo: 'What I did', texto: 'A prototype that goes from evidence to an AI proposal, human approval and accessibility tests.' },
+        { rotulo: 'Result', texto: 'In the demo, it blocked a fix that wiped the form. The next version passed all 7 criteria.' },
+      ],
     },
     {
       nome: 'Access to public clinics in Campina Grande',
-      descricao:
-        'Estimated that 9,868 residents live more than 2 km from a clinic. With three new simulated clinics, that would drop to 7,359.',
       url: gh('colab-ubs'),
+      passos: [
+        { rotulo: 'What I study', texto: 'How many people in my city live far from a primary care clinic.' },
+        { rotulo: 'What I did', texto: 'I matched the 2022 census with the public clinic registry across 791 areas and simulated where to open new ones.' },
+        { rotulo: 'Result', texto: 'I estimated 9,868 residents living more than 2 km from a clinic. Three new ones would bring that to 7,359, a 25% drop.' },
+      ],
     },
   ],
 
@@ -273,18 +285,19 @@ export const en: Textos = {
       cargo: 'Software Engineer',
       periodo: '2026',
       modelo: 'Remote',
-      detalhes: ['Built and improved solutions at a Brazilian digital bank.'],
+      passos: [
+        { rotulo: 'What I did', texto: "Built and improved solutions at one of Brazil's largest digital banks." },
+      ],
     },
     {
       empresa: 'Midway',
       cargo: 'Software Engineer',
       periodo: '2024 – 2026',
       modelo: 'Remote',
-      detalhes: [
-        'Microservices for the Digital Accounts team, with Java 17, Spring Boot and AWS.',
-        'Consumers and producers for asynchronous event processing.',
-        'Systems integration with Apache Camel.',
-        'Push, SMS and email notifications.',
+      passos: [
+        { rotulo: 'Challenge', texto: 'Evolve a digital bank platform that must always be available, on the Digital Accounts team.' },
+        { rotulo: 'What I did', texto: 'Microservices with Java 17, Spring Boot and AWS, event processing through messaging, and systems integration with Apache Camel.' },
+        { rotulo: 'Result', texto: 'Events processed asynchronously and customers notified by push, SMS and email.' },
       ],
     },
     {
@@ -292,10 +305,10 @@ export const en: Textos = {
       cargo: 'AEM Back-end Developer',
       periodo: '2022 – 2024',
       modelo: 'Remote',
-      detalhes: [
-        "Prudential's Auto Service project, with Java, Adobe Experience Manager and Apache Sling.",
-        'REST API development and integration.',
-        'Agile teamwork, in contact with international clients.',
+      passos: [
+        { rotulo: 'Challenge', texto: "Improve the experience of people using Prudential's Auto Service." },
+        { rotulo: 'What I did', texto: 'REST APIs and back-end to front-end integration with Java, Adobe Experience Manager and Apache Sling, in contact with international clients.' },
+        { rotulo: 'Result', texto: 'APIs integrated into the portal and a more efficient experience for users.' },
       ],
     },
     {
@@ -303,8 +316,10 @@ export const en: Textos = {
       cargo: 'Junior Back-end Developer',
       periodo: '2021 – 2022',
       modelo: 'Remote',
-      detalhes: [
-        'New features, fixes and tests in a legacy payments system for Itaú, a Brazilian bank, with Java, Spring Boot and AWS.',
+      passos: [
+        { rotulo: 'Challenge', texto: 'Maintain and evolve a legacy payments system for Itaú, a Brazilian bank.' },
+        { rotulo: 'What I did', texto: 'New features, fixes and regular testing, with Java, Spring Boot and AWS.' },
+        { rotulo: 'Result', texto: 'My start as a developer, with the back-end and cloud foundation I took into later jobs.' },
       ],
     },
     {
@@ -312,7 +327,9 @@ export const en: Textos = {
       cargo: 'IT Assistant',
       periodo: '2019 – 2021',
       modelo: 'On-site',
-      detalhes: ['Support, infrastructure, service desk, and manual and automated testing.'],
+      passos: [
+        { rotulo: 'What I did', texto: 'Helped users at the service desk, solved infrastructure problems and ran manual and automated tests.' },
+      ],
     },
   ],
 
@@ -321,36 +338,48 @@ export const en: Textos = {
       curso: "Master's in Information Technology (in progress)",
       instituicao: 'IFPB, Campina Grande, Brazil',
       periodo: '2026 – 2027',
-      explicacao:
-        'At PPGTI, the graduate program at IFPB, I study software engineering with a focus on artificial intelligence: how to use AI to build better systems and solve real problems. My courses have included Data Science, Software Engineering, Geoprocessing, Entrepreneurship and Introduction to Scientific Research. That foundation lets me go from a research question to data analysis and on to a product people can use.',
+      passos: [
+        { rotulo: 'What I study', texto: 'Software engineering with a focus on artificial intelligence, in the PPGTI program: how to use AI to build better systems and solve real problems.' },
+        { rotulo: 'What I did', texto: 'I took courses such as Data Science, Software Engineering, Geoprocessing, Entrepreneurship and Introduction to Scientific Research, and applied them in prototypes and studies with public data.' },
+        { rotulo: 'Result', texto: 'Traduz Saúde was accepted as scientific research, and a study of Campina Grande estimated how many residents live far from a clinic.' },
+      ],
     },
     {
       curso: 'Postgraduate program in Teaching for Vocational and Technological Education',
       instituicao: 'IFPB, Campina Grande, Brazil',
       periodo: '2025 – 2026',
-      explicacao:
-        'The DocentEPT program, on teaching methods and practice. I took it to teach technical content more clearly and help train new people in the field.',
+      passos: [
+        { rotulo: 'What I studied', texto: 'Teaching methods and practice, in the DocentEPT program.' },
+        { rotulo: 'Result', texto: 'A clearer way to explain technical content and help train new people in the field.' },
+      ],
     },
     {
       curso: 'Extension course in Digital Transformation Technologies',
       instituicao: 'Unisinos and Dell, remote',
       periodo: '2024',
-      explicacao:
-        'Nine months and 220 hours of training for consulting on digital service platforms, with projects in cybersecurity, data and applications, and multicloud infrastructure.',
+      passos: [
+        { rotulo: 'What I studied', texto: 'Innovation and digital transformation, with a focus on consulting for digital service platforms.' },
+        { rotulo: 'What I did', texto: 'Projects in cybersecurity, data and applications, and multicloud infrastructure.' },
+        { rotulo: 'Result', texto: '220 hours of training completed in nine months.' },
+      ],
     },
     {
       curso: 'Technology degree in Systems Analysis and Development',
       instituicao: 'Unicesumar, Campina Grande, Brazil',
       periodo: '2021 – 2024',
-      explicacao:
-        'My undergraduate degree, where I went deeper into programming, algorithms, data structures and object-oriented development.',
+      passos: [
+        { rotulo: 'What I studied', texto: 'Programming, algorithms, data structures and object-oriented development.' },
+        { rotulo: 'Result', texto: 'A degree completed while I was already working as a developer.' },
+      ],
     },
     {
       curso: 'Technical diploma in Electrical and Electronic Systems',
       instituicao: 'SENAI PB, Campina Grande, Brazil',
       periodo: '2015 – 2017',
-      explicacao:
-        'Taken at Escola Stenio Lopes, with a grounding in electronics and automation that broadened my understanding of the basics of programming.',
+      passos: [
+        { rotulo: 'What I studied', texto: 'Electronics and automation, at Escola Stenio Lopes.' },
+        { rotulo: 'Result', texto: 'A view that joins hardware and software, and the grounding to understand the basics of programming.' },
+      ],
     },
   ],
 

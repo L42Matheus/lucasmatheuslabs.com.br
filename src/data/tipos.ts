@@ -29,7 +29,7 @@ export interface Formacao {
   instituicao: string;
   periodo: string;
   /** Aparece quando a pessoa clica na formação. */
-  explicacao: string;
+  passos: Passo[];
 }
 
 /** Exemplo animado do Traduz Saúde. */
@@ -45,10 +45,16 @@ export interface Traducao {
   repetir: string;
 }
 
-export interface Item {
+/** Uma etapa da explicação: o que estudei, o que fiz ou o resultado. */
+export interface Passo {
+  rotulo: string;
+  texto: string;
+}
+
+export interface Pesquisa {
   nome: string;
-  descricao: string;
   url: string;
+  passos: Passo[];
 }
 
 export interface Experiencia {
@@ -56,7 +62,7 @@ export interface Experiencia {
   cargo: string;
   periodo: string;
   modelo: string;
-  detalhes: string[];
+  passos: Passo[];
 }
 
 export const gh = (repo: string) => `https://github.com/L42Matheus/${repo}`;
@@ -115,7 +121,7 @@ export interface Textos {
   casos: Caso[];
   outros: Projeto[];
   pesquisaIntro: string;
-  pesquisa: Item[];
+  pesquisa: Pesquisa[];
   experiencias: Experiencia[];
   formacao: Formacao[];
   cursos: string[];

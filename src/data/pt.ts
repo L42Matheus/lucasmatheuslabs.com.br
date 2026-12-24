@@ -130,7 +130,6 @@ export const pt: Textos = {
       'Um app no ar para futebol, vôlei e basquete, com confirmação de presença, times, pagamentos, placar ao vivo e o histórico de cada atleta.',
     links: [
       { texto: 'Acessar', url: enderecos.quemjoga },
-      { texto: 'Código', url: gh('futebol') },
     ],
   },
 
@@ -245,27 +244,39 @@ export const pt: Textos = {
   pesquisa: [
     {
       nome: 'APIDrift-SDD',
-      descricao:
-        'Procura divergências entre a especificação, o contrato OpenAPI e o código de um serviço Spring.',
       url: gh('APIDrift-SDD'),
-    },
-    {
-      nome: 'EvoSpec-UX',
-      descricao:
-        'Atualiza especificações de software a partir de evidências de usabilidade, com decisão humana.',
-      url: gh('evospec-ux'),
+      passos: [
+        { rotulo: 'O que estudo', texto: 'Como perceber quando o código de uma API deixa de cumprir o que o contrato promete, mesmo com todos os testes passando.' },
+        { rotulo: 'O que fiz', texto: 'Um verificador em quatro níveis, o último com IA, que roda a cada pull request de um serviço Spring.' },
+        { rotulo: 'Resultado', texto: 'Com a IA, detectou as 12 divergências do experimento. As checagens que as equipes já costumam usar detectaram 6.' },
+      ],
     },
     {
       nome: 'EvoPolicy-SDD',
-      descricao:
-        'Detecta quando regras de negócio e os documentos usados por um agente deixam de concordar.',
       url: gh('evopolicy-sdd'),
+      passos: [
+        { rotulo: 'O que estudo', texto: 'O que acontece quando as regras de negócio mudam e os documentos usados por um agente de IA ficam para trás.' },
+        { rotulo: 'O que fiz', texto: 'Um verificador que liga cada regra ao seu documento e bloqueia a mudança quando os dois discordam.' },
+        { rotulo: 'Resultado', texto: 'Nos primeiros testes, detectou 12 de 12 divergências. Sem ele, a IA errou 4 de 18 decisões com documentos antigos.' },
+      ],
+    },
+    {
+      nome: 'EvoSpec-UX',
+      url: gh('evospec-ux'),
+      passos: [
+        { rotulo: 'O que estudo', texto: 'Como transformar dificuldades reais de uso em requisitos de software, com uma pessoa decidindo cada mudança.' },
+        { rotulo: 'O que fiz', texto: 'Um protótipo que vai da evidência à proposta da IA, à aprovação humana e aos testes de acessibilidade.' },
+        { rotulo: 'Resultado', texto: 'Na demonstração, barrou uma correção que apagava o formulário. A versão seguinte passou nos 7 critérios.' },
+      ],
     },
     {
       nome: 'Acesso às UBS de Campina Grande',
-      descricao:
-        'Estimou que 9.868 moradores vivem a mais de 2 km de uma unidade de saúde. Com três novas unidades simuladas, o total cairia para 7.359.',
       url: gh('colab-ubs'),
+      passos: [
+        { rotulo: 'O que estudo', texto: 'Quantas pessoas vivem longe de uma unidade básica de saúde na minha cidade.' },
+        { rotulo: 'O que fiz', texto: 'Cruzei o Censo 2022 com o cadastro público de unidades em 791 setores e simulei onde abrir novas.' },
+        { rotulo: 'Resultado', texto: 'Estimei 9.868 moradores a mais de 2 km de uma unidade. Três novas baixariam o total para 7.359, uma redução de 25%.' },
+      ],
     },
   ],
 
@@ -275,18 +286,19 @@ export const pt: Textos = {
       cargo: 'Software Engineer',
       periodo: '2026',
       modelo: 'Remoto',
-      detalhes: ['Desenvolvimento e evolução de soluções em um banco digital.'],
+      passos: [
+        { rotulo: 'O que fiz', texto: 'Desenvolvi e evoluí soluções em um dos maiores bancos digitais do Brasil.' },
+      ],
     },
     {
       empresa: 'Midway',
       cargo: 'Software Engineer',
       periodo: '2024 – 2026',
       modelo: 'Remoto',
-      detalhes: [
-        'Microsserviços do time de Contas Digitais, com Java 17, Spring Boot e AWS.',
-        'Consumers e producers para processamento assíncrono de eventos.',
-        'Integração de sistemas com Apache Camel.',
-        'Notificações por push, SMS e e-mail.',
+      passos: [
+        { rotulo: 'Desafio', texto: 'Evoluir a plataforma do banco digital, que precisa estar sempre disponível, no time de Contas Digitais.' },
+        { rotulo: 'O que fiz', texto: 'Microsserviços com Java 17, Spring Boot e AWS, processamento de eventos por mensageria e integração de sistemas com Apache Camel.' },
+        { rotulo: 'Resultado', texto: 'Eventos processados de forma assíncrona e clientes avisados por push, SMS e e-mail.' },
       ],
     },
     {
@@ -294,10 +306,10 @@ export const pt: Textos = {
       cargo: 'Desenvolvedor Back-end AEM',
       periodo: '2022 – 2024',
       modelo: 'Remoto',
-      detalhes: [
-        'Projeto Auto Service, da Prudential, com Java, Adobe Experience Manager e Apache Sling.',
-        'Desenvolvimento e integração de APIs REST.',
-        'Trabalho em equipe ágil, com contato com clientes internacionais.',
+      passos: [
+        { rotulo: 'Desafio', texto: 'Melhorar a experiência de quem usa o Auto Service, da Prudential.' },
+        { rotulo: 'O que fiz', texto: 'APIs REST e integração entre back-end e front-end com Java, Adobe Experience Manager e Apache Sling, em contato com clientes internacionais.' },
+        { rotulo: 'Resultado', texto: 'APIs integradas ao portal e uma experiência mais eficiente para o usuário.' },
       ],
     },
     {
@@ -305,8 +317,10 @@ export const pt: Textos = {
       cargo: 'Desenvolvedor Back-end Júnior',
       periodo: '2021 – 2022',
       modelo: 'Remoto',
-      detalhes: [
-        'Novas funcionalidades, correções e testes em um sistema legado de meios de pagamento do Itaú, com Java, Spring Boot e AWS.',
+      passos: [
+        { rotulo: 'Desafio', texto: 'Manter e evoluir um sistema legado de meios de pagamento do Itaú.' },
+        { rotulo: 'O que fiz', texto: 'Novas funcionalidades, correções e testes regulares, com Java, Spring Boot e AWS.' },
+        { rotulo: 'Resultado', texto: 'Meu início como desenvolvedor, com a base em back-end e nuvem que levei para os trabalhos seguintes.' },
       ],
     },
     {
@@ -314,7 +328,9 @@ export const pt: Textos = {
       cargo: 'Assistente de TI',
       periodo: '2019 – 2021',
       modelo: 'Presencial',
-      detalhes: ['Suporte, infraestrutura, service desk e testes manuais e automatizados.'],
+      passos: [
+        { rotulo: 'O que fiz', texto: 'Atendi usuários no service desk, resolvi problemas de infraestrutura e fiz testes manuais e automatizados.' },
+      ],
     },
   ],
 
@@ -323,36 +339,48 @@ export const pt: Textos = {
       curso: 'Mestrado em Tecnologia da Informação (em andamento)',
       instituicao: 'IFPB, Campina Grande',
       periodo: '2026 – 2027',
-      explicacao:
-        'No PPGTI, o programa de pós-graduação do IFPB, estudo engenharia de software com foco em inteligência artificial: como usar a IA para construir sistemas melhores e resolver problemas reais. Cursei disciplinas como Ciência de Dados, Engenharia de Software, Geoprocessamento, Empreendedorismo e Iniciação Científica. Essa base me permite ir da pergunta de pesquisa à análise dos dados e chegar a um produto que as pessoas possam usar.',
+      passos: [
+        { rotulo: 'O que estudo', texto: 'Engenharia de software com foco em inteligência artificial, no PPGTI: como usar a IA para construir sistemas melhores e resolver problemas reais.' },
+        { rotulo: 'O que fiz', texto: 'Cursei disciplinas como Ciência de Dados, Engenharia de Software, Geoprocessamento, Empreendedorismo e Iniciação Científica, e levei o que aprendi para protótipos e estudos com dados públicos.' },
+        { rotulo: 'Resultado', texto: 'O Traduz Saúde foi aceito como pesquisa científica, e um estudo sobre Campina Grande estimou quantos moradores vivem longe de uma unidade de saúde.' },
+      ],
     },
     {
       curso: 'Pós-graduação em Docência na Educação Profissional e Tecnológica',
       instituicao: 'IFPB, Campina Grande',
       periodo: '2025 – 2026',
-      explicacao:
-        'Especialização DocentEPT, sobre metodologias de ensino e práticas pedagógicas. Busquei nela uma forma mais clara de ensinar conteúdo técnico e ajudar a formar novos profissionais da área.',
+      passos: [
+        { rotulo: 'O que estudei', texto: 'Metodologias de ensino e práticas pedagógicas, na especialização DocentEPT.' },
+        { rotulo: 'Resultado', texto: 'Uma forma mais clara de explicar conteúdo técnico e de ajudar na formação de novos profissionais da área.' },
+      ],
     },
     {
       curso: 'Extensão em Digital Transformation Technologies',
       instituicao: 'Unisinos e Dell, remoto',
       periodo: '2024',
-      explicacao:
-        'Nove meses e 220 horas de formação para consultoria em plataformas de serviços digitais, com projetos de cibersegurança, dados e aplicações, e infraestrutura multicloud.',
+      passos: [
+        { rotulo: 'O que estudei', texto: 'Inovação e transformação digital, com foco em consultoria para plataformas de serviços digitais.' },
+        { rotulo: 'O que fiz', texto: 'Projetos de cibersegurança, dados e aplicações, e infraestrutura multicloud.' },
+        { rotulo: 'Resultado', texto: '220 horas de formação concluídas em nove meses.' },
+      ],
     },
     {
       curso: 'Tecnólogo em Análise e Desenvolvimento de Sistemas',
       instituicao: 'Unicesumar, Campina Grande',
       periodo: '2021 – 2024',
-      explicacao:
-        'Minha graduação. Nela me aprofundei em programação, algoritmos, estruturas de dados e desenvolvimento orientado a objetos.',
+      passos: [
+        { rotulo: 'O que estudei', texto: 'Programação, algoritmos, estruturas de dados e desenvolvimento orientado a objetos.' },
+        { rotulo: 'Resultado', texto: 'Graduação concluída enquanto eu já trabalhava como desenvolvedor.' },
+      ],
     },
     {
       curso: 'Técnico em Eletroeletrônica',
       instituicao: 'SENAI PB, Campina Grande',
       periodo: '2015 – 2017',
-      explicacao:
-        'Curso na Escola Stenio Lopes, com base em eletrônica e automação, que ampliou minha compreensão dos fundamentos da programação.',
+      passos: [
+        { rotulo: 'O que estudei', texto: 'Eletrônica e automação, na Escola Stenio Lopes.' },
+        { rotulo: 'Resultado', texto: 'Uma visão que une hardware e software, e a base para entender os fundamentos da programação.' },
+      ],
     },
   ],
 

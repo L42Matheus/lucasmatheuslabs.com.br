@@ -4,6 +4,7 @@ import '../styles/site.css';
 import { Image } from 'astro:assets';
 import Abertura from './Abertura.astro';
 import Caso from './Caso.astro';
+import Passos from './Passos.astro';
 import Traducao from './Traducao.astro';
 import telaPequena from '../assets/quemjoga-celular.png';
 import { enderecos, type Textos } from '../data/tipos';
@@ -99,7 +100,7 @@ const imagem = new URL(textos.imagem, Astro.site);
                     {f.instituicao}
                   </span>
                 </summary>
-                <p>{f.explicacao}</p>
+                <Passos passos={f.passos} />
               </details>
             ))
           }
@@ -114,7 +115,7 @@ const imagem = new URL(textos.imagem, Astro.site);
                   <h4>{e.empresa}</h4>
                   <p>{e.cargo}</p>
                 </div>
-                <ul>{e.detalhes.map((d) => <li>{d}</li>)}</ul>
+                <Passos passos={e.passos} />
               </li>
             ))
           }
@@ -184,7 +185,7 @@ const imagem = new URL(textos.imagem, Astro.site);
             pesquisa.map((i) => (
               <li>
                 <h3><a href={i.url}>{i.nome}</a></h3>
-                <p>{i.descricao}</p>
+                <Passos passos={i.passos} />
               </li>
             ))
           }

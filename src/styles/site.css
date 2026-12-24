@@ -81,6 +81,7 @@ p {
 
 /* Abertura */
 .abertura {
+  overflow-x: clip;
   display: flex;
   flex-direction: column;
   min-height: min(100svh, 940px);
@@ -312,6 +313,16 @@ dd {
   padding: 10px 0;
 }
 
+/* Explicação em etapas */
+.passos {
+  display: grid;
+  gap: 12px;
+  max-width: 68ch;
+}
+details .passos {
+  max-width: none;
+}
+
 /* Exemplo do Traduz Saúde */
 .traducao {
   margin-top: clamp(32px, 4vw, 56px);
@@ -432,9 +443,8 @@ figcaption {
   grid-template-columns: repeat(2, 1fr);
   gap: 40px clamp(24px, 4vw, 64px);
 }
-.pesquisa li p {
-  margin-top: 10px;
-  color: var(--suave);
+.pesquisa .passos {
+  margin-top: 14px;
 }
 
 .curriculo {
@@ -465,12 +475,6 @@ h4 {
 .onde p {
   margin-top: 4px;
 }
-.curriculo ol ul {
-  display: grid;
-  gap: 6px;
-  color: var(--suave);
-  max-width: 64ch;
-}
 .formacao + .parte {
   margin-top: clamp(40px, 5vw, 72px);
 }
@@ -480,8 +484,7 @@ h4 {
 details {
   border-top: 1px solid var(--fio);
 }
-summary,
-details > p {
+summary {
   display: grid;
   grid-template-columns: 0.6fr 3fr 24px;
   gap: 4px clamp(20px, 4vw, 64px);
@@ -517,11 +520,8 @@ summary:hover strong {
   letter-spacing: -0.02em;
   line-height: 1.25;
 }
-details > p {
-  padding-bottom: 24px;
-}
-details > p::before {
-  content: '';
+details .passos {
+  padding: 0 clamp(40px, 6vw, 88px) 28px calc((100% - 24px - 2 * clamp(20px, 4vw, 64px)) / 6 + clamp(20px, 4vw, 64px));
 }
 details::details-content {
   height: 0;
@@ -733,15 +733,14 @@ details[open]::details-content {
   .cursos ul {
     columns: 1;
   }
-  summary,
-  details > p {
+  summary {
     grid-template-columns: minmax(0, 1fr) 24px;
   }
   summary .quando {
     grid-column: 1 / -1;
   }
-  details > p::before {
-    display: none;
+  details .passos {
+    padding-inline: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {

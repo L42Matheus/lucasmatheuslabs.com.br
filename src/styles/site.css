@@ -393,8 +393,21 @@ dd {
 }
 .casos .caso {
   grid-template-columns: minmax(0, 1fr);
-  align-content: start;
+  grid-template-rows: auto 1fr;
+  align-items: stretch;
   gap: 22px;
+}
+/* Os links ficam na base, na mesma altura do quadro ao lado. */
+.casos .conta {
+  display: flex;
+  flex-direction: column;
+}
+.casos .selo {
+  align-self: start;
+}
+.casos .links {
+  margin-top: auto;
+  padding-top: 8px;
 }
 .casos .caso:last-child:nth-child(odd) {
   grid-column: 1 / -1;
